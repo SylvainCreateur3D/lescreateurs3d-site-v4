@@ -6,7 +6,7 @@ export const PAYMENT_OPEN = true;
 
 const BUY_URL = 'https://izystudio-achat-vr4lcvecyq-ew.a.run.app/acheter/';
 
-export type PackKey = 'suite' | 'configurators' | 'modeling' | 'media' | 'control';
+export type PackKey = 'suite' | 'configurators' | 'modeling' | 'media' | 'control' | 'landscape';
 
 // Prix hors taxes, identiques à ceux des produits Stripe. La TVA du pays de l'acheteur est ajoutée au paiement.
 export const PRICES_HT: Record<PackKey, number> = {
@@ -15,7 +15,12 @@ export const PRICES_HT: Record<PackKey, number> = {
   modeling: 39,
   media: 39,
   control: 19,
+  landscape: 39,
 };
+
+// Packs présentés sur la page mais pas encore vendus (produit Stripe et serveur d'achat à créer) : leur bouton annonce
+// l'ouverture au lieu de mener à /acheter/<pack>. Retirer le pack de cette liste quand le serveur d'achat le vend.
+export const COMING_SOON: PackKey[] = ['landscape'];
 
 // En local, le bouton mène au serveur d'achat même avant l'ouverture (pour tester).
 export const PAYMENT_AVAILABLE = PAYMENT_OPEN || ['localhost', '127.0.0.1'].includes(window.location.hostname);

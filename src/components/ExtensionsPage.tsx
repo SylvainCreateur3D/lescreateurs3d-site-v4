@@ -13,8 +13,9 @@ import {
   KeyRound,
   Download,
   Film,
+  Mountain,
 } from 'lucide-react';
-import { PAYMENT_AVAILABLE, PRICES_HT, buyUrl, formatPrice, type PackKey } from '../lib/payments';
+import { COMING_SOON, PAYMENT_AVAILABLE, PRICES_HT, buyUrl, formatPrice, type PackKey } from '../lib/payments';
 import {
   OTHER_COUNTRY,
   countryName,
@@ -107,7 +108,30 @@ const SUITES: {
     ],
     description: 'Manipulez, positionnez et animez vos objets, y compris avec des liens de parenté entre eux, puis habillez-les de textures, avec une précision et une fluidité inégalées.',
   },
+  {
+    id: 'landscape',
+    key: 'landscape',
+    name: 'IzyStudio Landscape',
+    tagline: 'Terrains, pentes, escaliers, murets et végétation : aménagez vos extérieurs sans bricolage.',
+    icon: Mountain,
+    colorHex: '#16a34a',
+    bgLight: 'bg-green-50',
+    borderColor: 'border-green-100',
+    textColor: 'text-green-700',
+    tools: [
+      'Terrain créé à partir de n\'importe quelle surface',
+      'Brosses pour sculpter le relief',
+      'Pentes, chemins et escaliers intégrés dans le terrain',
+      'Murets, passages et murs de soutènement',
+      'Peinture du terrain avec fondu des matières',
+      'Dispersion de plantes et de composants à la brosse',
+    ],
+    description: 'Modelez un terrain à partir d\'une surface déjà dessinée, sculptez-le, creusez-y pentes, escaliers et murets, peignez-le et plantez-le : tout reste modifiable, avec un relief découpé net contre vos murs.',
+  },
 ];
+
+// Packs réunis dans IzyStudio Complet (Landscape se vend à part).
+const SUITE_KEYS: PackKey[] = ['configurators', 'modeling', 'media', 'control'];
 
 export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
   // Prix hors taxes ; la TVA du pays de l'acheteur est ajoutée sur la page de paiement Stripe.
@@ -130,9 +154,14 @@ export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
     if (rate === null) return 'Hors Union européenne : taxe locale éventuelle ajoutée au paiement';
     return `Soit ${formatPrice(priceWithVat(PRICES_HT[key], rate))} TTC · TVA ${countryName(country)} ${formatRate(rate)} %`;
   };
-  const separate = SUITES.reduce((sum, suite) => sum + PRICES_HT[suite.key], 0);
+  const inSuite = SUITES.filter((suite) => SUITE_KEYS.includes(suite.key));
+  const separate = inSuite.reduce((sum, suite) => sum + PRICES_HT[suite.key], 0);
   const suiteAmount = PRICES_HT.suite;
   const buy = (key: PackKey) => {
+    if (COMING_SOON.includes(key)) {
+      alert('Ce pack arrive très bientôt. Écrivez-nous à dautelle.sylvain@gmail.com pour être prévenu(e) dès sa sortie.');
+      return;
+    }
     if (!PAYMENT_AVAILABLE) {
       alert('Le paiement ouvre très bientôt. Écrivez-nous à dautelle.sylvain@gmail.com pour être prévenu(e) dès le lancement.');
       return;
@@ -182,7 +211,7 @@ export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
             </span>
           </h1>
           <p className="text-lg md:text-xl text-slate-600 leading-relaxed font-semibold">
-            Quatre barres d'outils pour SketchUp, à acheter séparément ou réunies dans IzyStudio Complet.<br />
+            Cinq barres d'outils pour SketchUp, à acheter séparément (quatre sont aussi réunies dans IzyStudio Complet).<br />
             <strong className="block text-indigo-600 font-extrabold text-xl md:text-2xl my-2">
               Achat unique — licence à vie. Pas d'abonnement.
             </strong>
@@ -201,7 +230,7 @@ export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
         >
           {/* Les couleurs des 4 barres d'outils */}
           <div className="flex h-2">
-            {SUITES.map((suite) => (
+            {inSuite.map((suite) => (
               <div key={suite.id} className="flex-1" style={{ backgroundColor: suite.colorHex }} />
             ))}
           </div>
@@ -222,7 +251,7 @@ export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
                 Les 4 barres d'outils IzyStudio en un seul achat : tout ce qu'il faut pour configurer, modéliser, présenter et piloter vos projets dans SketchUp.
               </p>
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {SUITES.map((suite) => {
+                {inSuite.map((suite) => {
                   const Icon = suite.icon;
                   return (
                     <li key={suite.id}>
@@ -302,7 +331,7 @@ export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
         {/* Ou une barre d'outils à l'unité */}
         <div className="mb-20">
           <p className="mb-4 text-center text-sm font-extrabold uppercase tracking-widest text-slate-400">Ou choisissez une barre d'outils à l'unité</p>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
             {SUITES.map((suite) => {
               const Icon = suite.icon;
               return (
@@ -392,7 +421,7 @@ export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
                         style={{ backgroundColor: suite.colorHex }}
                         onClick={() => buy(suite.key)}
                       >
-                        Acquérir cette barre d'outils
+                        {COMING_SOON.includes(suite.key) ? 'Bientôt disponible' : "Acquérir cette barre d'outils"}
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </div>
