@@ -15,7 +15,7 @@ export const PRICES_HT: Record<PackKey, number> = {
   modeling: 39,
   media: 39,
   control: 19,
-  landscape: 39,
+  landscape: 49,
 };
 
 // Packs présentés sur la page mais pas encore vendus (produit Stripe et serveur d'achat à créer) : leur bouton annonce
