@@ -304,7 +304,7 @@ export default function App() {
             
             <nav className="hidden md:flex items-center gap-6">
               <button onClick={() => navigateTo('home', '#accompagnements')} className={`text-sm font-bold cursor-pointer transition-all ${currentPage === 'home' ? 'text-white hover:text-blue-200' : 'text-blue-100 hover:text-white'}`}>Nos accompagnements & formations</button>
-              <a href="https://www.skool.com/lescreateurs3d/about" target="_blank" rel="noopener noreferrer" className="text-sm font-black cursor-pointer transition-all px-3 py-1 rounded-full text-blue-100 hover:text-white hover:bg-white/5">Communauté</a>
+              <a href="https://lakahut.com/j/lescreateurs3d?l=mon-site" target="_blank" rel="noopener noreferrer" className="text-sm font-black cursor-pointer transition-all px-3 py-1 rounded-full text-blue-100 hover:text-white hover:bg-white/5">Communauté</a>
               <button onClick={() => navigateTo('logiciels')} className={`text-sm font-black cursor-pointer transition-all px-3 py-1 rounded-full ${currentPage === 'logiciels' ? 'bg-[#06bcbf] text-white ring-2 ring-white/10 shadow-md' : 'text-blue-100 hover:text-white hover:bg-white/5'}`}>Nos logiciels</button>
               <button onClick={() => navigateTo('extensions')} className={`text-sm font-black cursor-pointer transition-all px-3 py-1 rounded-full ${currentPage === 'extensions' ? 'bg-amber-500 text-white ring-2 ring-white/10 shadow-md' : 'text-blue-100 hover:text-white hover:bg-white/5'}`}>Extensions SketchUp</button>
             </nav>
@@ -338,7 +338,7 @@ export default function App() {
               >
                 Nos accompagnements & formations
               </button>
-              <a href="https://www.skool.com/lescreateurs3d/about" target="_blank" rel="noopener noreferrer" className="block text-left w-full text-lg font-black text-[#06bcbf] hover:text-cyan-300 py-2 border-t border-white/10">Communauté</a>
+              <a href="https://lakahut.com/j/lescreateurs3d?l=mon-site" target="_blank" rel="noopener noreferrer" className="block text-left w-full text-lg font-black text-[#06bcbf] hover:text-cyan-300 py-2 border-t border-white/10">Communauté</a>
               <button
                 onClick={() => navigateTo('logiciels')}
                 className="block text-left w-full text-lg font-black text-white hover:text-blue-200 py-2 border-t border-white/10"
@@ -474,7 +474,7 @@ export default function App() {
                 <p className="text-4xl font-extrabold text-slate-900 mb-2 tracking-tight">
                   <AnimatedCounter end={3500} suffix="+" />
                 </p>
-                <p className="font-extrabold text-blue-600 text-sm uppercase tracking-wider mb-2">Membres sur Skool</p>
+                <p className="font-extrabold text-blue-600 text-sm uppercase tracking-wider mb-2">Membres de la communauté</p>
                 <p className="text-sm text-slate-500 font-medium">Membres passionnés.</p>
               </div>
               <div className="flex flex-col flex-1 items-center justify-center py-2 group lg:border-l">
@@ -528,7 +528,7 @@ export default function App() {
               
               {/* Communauté */}
               <a 
-                href="https://www.skool.com/lescreateurs3d/about" 
+                href="https://lakahut.com/j/lescreateurs3d?l=mon-site" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="bg-white p-6 rounded-[1.5rem] shadow-xl shadow-slate-200/30 border border-slate-100 hover:border-blue-200 text-center relative group hover:-translate-y-1 transition-all flex flex-col justify-between cursor-pointer"
@@ -722,7 +722,7 @@ export default function App() {
               </p>
               <p className="mt-6 text-lg text-slate-300 font-medium">
                 Vous préférez apprendre en vidéo, à votre rythme ? Les formations e-learning sont disponibles sur{' '}
-                <a href="https://www.skool.com/lescreateurs3d/about" target="_blank" rel="noopener noreferrer" className="text-white font-bold underline underline-offset-4 hover:text-blue-300 transition-colors">la communauté</a>.
+                <a href="https://lakahut.com/j/lescreateurs3d?l=mon-site" target="_blank" rel="noopener noreferrer" className="text-white font-bold underline underline-offset-4 hover:text-blue-300 transition-colors">la communauté</a>.
               </p>
             </div>
 
@@ -831,7 +831,7 @@ export default function App() {
                   <p className="text-slate-300 mb-8 font-medium leading-relaxed">
                     Un rendu qui ne se lance pas, une texture qui résiste ? Posez vos questions, partagez vos projets et échangez avec d'autres concepteurs dans notre espace d'entraide gratuit.
                   </p>
-                  <a href="https://www.skool.com/lescreateurs3d/about" target="_blank" rel="noopener noreferrer" className="mt-auto self-start text-white font-bold flex items-center gap-2 hover:gap-3 transition-all bg-white/10 hover:bg-white/20 px-6 py-3 rounded-full">
+                  <a href="https://lakahut.com/j/lescreateurs3d?l=mon-site" target="_blank" rel="noopener noreferrer" className="mt-auto self-start text-white font-bold flex items-center gap-2 hover:gap-3 transition-all bg-white/10 hover:bg-white/20 px-6 py-3 rounded-full">
                     Rejoindre la communauté <ChevronRight className="w-5 h-5" />
                   </a>
                 </div>
@@ -1095,7 +1095,7 @@ export default function App() {
                   <a href="https://www.instagram.com/createurddd" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 hover:text-white transition-colors">
                     <Instagram className="w-5 h-5" />
                   </a>
-                  <a href="https://www.skool.com/lescreateurs3d/about" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 hover:text-white transition-colors">
+                  <a href="https://lakahut.com/j/lescreateurs3d?l=mon-site" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 hover:text-white transition-colors">
                     <Users className="w-5 h-5" />
                   </a>
                 </div>
@@ -1106,7 +1106,7 @@ export default function App() {
                 <ul className="space-y-4">
                   <li><a href="#accompagnements" className="hover:text-blue-400 transition-colors font-bold">Accompagnement Individuel</a></li>
                   <li><a href="#accompagnements" className="hover:text-blue-400 transition-colors font-bold">Accompagnement d'Équipe</a></li>
-                  <li><a href="https://www.skool.com/lescreateurs3d/about" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors font-bold">La communauté</a></li>
+                  <li><a href="https://lakahut.com/j/lescreateurs3d?l=mon-site" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors font-bold">La communauté</a></li>
                 </ul>
               </div>
               
@@ -1114,7 +1114,7 @@ export default function App() {
                 <h4 className="font-extrabold text-white mb-6 uppercase tracking-wider text-sm">Ressources</h4>
                 <ul className="space-y-4">
                   <li><a href="https://www.youtube.com/@lescreateurs3d" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors font-bold">La chaîne YouTube</a></li>
-                  <li><a href="https://www.skool.com/lescreateurs3d/about" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors font-bold">La Communauté Skool</a></li>
+                  <li><a href="https://lakahut.com/j/lescreateurs3d?l=mon-site" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors font-bold">La communauté</a></li>
                   <li><a href="https://www.instagram.com/createurddd" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors font-bold">Instagram</a></li>
                 </ul>
               </div>
