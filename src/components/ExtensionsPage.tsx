@@ -220,6 +220,24 @@ export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
           </p>
         </motion.div>
 
+        {/* Animation : l'univers Izy en un coup d'œil */}
+        <motion.section
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.05 }}
+          className="mx-auto mb-12 max-w-5xl md:mb-16"
+          aria-label="Animation de présentation des outils Izy"
+        >
+          <div className="aspect-video overflow-hidden rounded-[2rem] bg-[#0b0d12] shadow-2xl ring-1 ring-slate-900/10">
+            <iframe
+              src="/izy-animation.html?embed"
+              title="De l'esquisse au client : les outils Izy en animation"
+              loading="lazy"
+              className="h-full w-full border-0"
+            />
+          </div>
+        </motion.section>
+
         {/* Pack complet, mis en avant */}
         <motion.section
           id="pack"
