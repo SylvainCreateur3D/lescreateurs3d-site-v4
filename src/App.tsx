@@ -20,7 +20,6 @@ import {
   Instagram,
   Shapes,
   GraduationCap,
-  TrendingUp,
   Award,
   Menu,
   X,
@@ -522,8 +521,9 @@ export default function App() {
                 className="bg-white p-6 rounded-[1.5rem] shadow-xl shadow-slate-200/30 border border-slate-100 hover:border-red-200 text-center relative group hover:-translate-y-1 transition-all flex flex-col justify-between cursor-pointer"
               >
                 <div>
-                  <div className="w-[88px] h-[88px] mx-auto bg-slate-50 group-hover:bg-red-50 rounded-2xl flex items-center justify-center mb-8 border border-slate-100 shadow-sm transition-colors">
-                    <Youtube className="w-10 h-10 text-slate-400 group-hover:text-red-500 transition-colors" />
+                  <div className="relative w-[88px] h-[88px] mx-auto bg-red-50 rounded-2xl flex items-center justify-center mb-8 border border-red-100 shadow-sm">
+                    <span className="anim-ring absolute inset-0 rounded-2xl border-2 border-red-300" aria-hidden="true" />
+                    <Youtube className="anim-beat w-10 h-10 text-red-500" />
                   </div>
                   <h3 className="text-xl font-extrabold mb-3 text-slate-900 group-hover:text-red-600 transition-colors">1. YouTube (On se découvre)</h3>
                   <p className="text-slate-600 text-sm font-medium leading-relaxed">C'est sans doute là qu'on s'est rencontrés : des astuces SketchUp, rendu et IA pour mieux modéliser, texturer et éclairer vos espaces.</p>
@@ -538,8 +538,10 @@ export default function App() {
                 className="bg-white p-6 rounded-[1.5rem] shadow-xl shadow-slate-200/30 border border-slate-100 hover:border-blue-200 text-center relative group hover:-translate-y-1 transition-all flex flex-col justify-between cursor-pointer"
               >
                 <div>
-                  <div className="w-[88px] h-[88px] mx-auto bg-slate-50 group-hover:bg-blue-50 rounded-2xl flex items-center justify-center mb-8 border border-slate-100 shadow-sm transition-colors">
-                    <Users className="w-10 h-10 text-slate-400 group-hover:text-blue-600 transition-colors" />
+                  <div className="relative w-[88px] h-[88px] mx-auto bg-blue-50 rounded-2xl flex items-center justify-center mb-8 border border-blue-100 shadow-sm">
+                    <Users className="anim-bob w-10 h-10 text-blue-600" />
+                    <MessageCircle className="anim-bubble absolute -top-3 -right-3 w-7 h-7 text-blue-500 fill-white" aria-hidden="true" />
+                    <MessageCircle className="anim-bubble anim-delay absolute -top-1 -left-4 w-5 h-5 text-sky-400 fill-white" aria-hidden="true" />
                   </div>
                   <h3 className="text-xl font-extrabold mb-3 text-slate-900 group-hover:text-blue-600 transition-colors">2. La Communauté (On échange)</h3>
                   <p className="text-slate-600 text-sm font-medium leading-relaxed">Posez vos questions, montrez vos rendus, échangez avec d'autres architectes et créateurs. C'est gratuit, et nous y sommes présents.</p>
@@ -553,8 +555,10 @@ export default function App() {
               >
                 <div className="absolute -top-3 right-4 bg-gradient-to-r from-orange-600 to-amber-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">Format Premium</div>
                 <div>
-                  <div className="w-[88px] h-[88px] mx-auto bg-orange-50 group-hover:bg-orange-100/50 rounded-2xl flex items-center justify-center mb-8 border border-orange-100 shadow-sm transition-colors">
-                    <TrendingUp className="w-10 h-10 text-orange-500" />
+                  <div className="relative w-[88px] h-[88px] mx-auto bg-orange-50 rounded-2xl flex items-center justify-center mb-8 border border-orange-100 shadow-sm">
+                    <GraduationCap className="anim-toss w-11 h-11 text-orange-500" />
+                    <Sparkles className="anim-twinkle absolute -top-2 -right-2 w-6 h-6 text-amber-400" aria-hidden="true" />
+                    <Sparkles className="anim-twinkle anim-delay absolute bottom-1 -left-3 w-4 h-4 text-orange-400" aria-hidden="true" />
                   </div>
                   <h3 className="text-xl font-extrabold mb-3 text-slate-900 group-hover:text-orange-600 transition-colors">3. Formations & accompagnements (On travaille ensemble)</h3>
                   <p className="text-slate-600 text-sm font-medium leading-relaxed">Formations, accompagnement individuel, coaching : on avance ensemble sur vos propres projets, avec un cadre clair et des retours personnalisés.</p>
@@ -581,6 +585,8 @@ export default function App() {
                 { name: "D5 Render", color: "text-slate-800 bg-slate-100/60 border-slate-200" },
                 { name: "Blender", color: "text-orange-600 bg-orange-50/60 border-orange-100" },
                 { name: "Photoshop", color: "text-sky-600 bg-sky-50/60 border-sky-100" },
+                { name: "AutoCAD", color: "text-rose-600 bg-rose-50/60 border-rose-100" },
+                { name: "3ds Max", color: "text-cyan-700 bg-cyan-50/60 border-cyan-100" },
               ].map((tech) => (
                 <span
                   key={tech.name}
@@ -1036,8 +1042,7 @@ export default function App() {
                   />
                   <blockquote className="max-w-sm text-[13.4px] italic text-white font-medium border-l-4 border-blue-600 pl-4">
                     "La 3D ne devrait jamais être un obstacle à votre créativité.<br /><br />
-                    Arrêtez de perdre des heures à tâtonner sur la technique. Ensemble, nous allons mettre en place un workflow simple et solide pour que vos rendus deviennent un réflexe.<br /><br />
-                    Discutons de vos prochains projets et de la façon dont on peut les accélérer."
+                    Arrêtez de perdre des heures à tâtonner sur les techniques. Ensemble, discutons de vos prochains projets et de la façon dont on peut les accélérer."
                   </blockquote>
                 </div>
                 <div className="flex gap-4 mt-5">

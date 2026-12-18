@@ -61,3 +61,23 @@ div[class^="elfsight-app-"] {
 }
 
 
+
+
+/* Pictos animés : les 3 endroits où nous retrouver */
+@keyframes izy-beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.14); } 24% { transform: scale(1); } 36% { transform: scale(1.08); } 48% { transform: scale(1); } }
+@keyframes izy-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes izy-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes izy-bubble { 0%, 15% { transform: scale(0) translateY(6px); opacity: 0; } 30%, 70% { transform: scale(1) translateY(0); opacity: 1; } 85%, 100% { transform: scale(.6) translateY(-6px); opacity: 0; } }
+@keyframes izy-toss { 0%, 55%, 100% { transform: translateY(0) rotate(0); } 65% { transform: translateY(-12px) rotate(-12deg); } 75% { transform: translateY(-14px) rotate(8deg); } 85% { transform: translateY(0) rotate(0); } }
+@keyframes izy-twinkle { 0%, 100% { transform: scale(.4) rotate(0); opacity: .2; } 50% { transform: scale(1) rotate(25deg); opacity: 1; } }
+.anim-beat { animation: izy-beat 2.4s ease-in-out infinite; }
+.anim-ring { animation: izy-ring 2.4s ease-out infinite; }
+.anim-bob { animation: izy-bob 2.6s ease-in-out infinite; }
+.anim-bubble { animation: izy-bubble 3.2s ease-in-out infinite; }
+.anim-toss { animation: izy-toss 3s ease-in-out infinite; transform-origin: 50% 80%; }
+.anim-twinkle { animation: izy-twinkle 1.8s ease-in-out infinite; }
+.anim-delay { animation-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-beat, .anim-ring, .anim-bob, .anim-bubble, .anim-toss, .anim-twinkle { animation: none; }
+  .anim-ring { opacity: 0; }
+}
