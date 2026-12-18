@@ -65,8 +65,8 @@ const DESIGN_TOOLS: Tool[] = [
     verb: 'Visualiser',
     color: '#2f6bff',
     ink: '#1d4ed8',
-    pitch: 'Des images et des vidéos réalistes.',
-    detail: 'Vos rendus alimentent directement vos visites 360° et votre maquette 3D.',
+    pitch: 'Des images, des vidéos et des présentations PDF.',
+    detail: 'Sans réglage. Vos rendus alimentent vos visites 360° et votre maquette 3D, et vos présentations PDF se montent automatiquement.',
     note: "Aussi inclus dans l'abonnement Pro",
     cta: { label: SOON },
     // Pas encore de produit izyrender sur le serveur d'achat.
