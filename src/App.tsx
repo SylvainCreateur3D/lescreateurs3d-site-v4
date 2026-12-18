@@ -946,12 +946,12 @@ export default function App() {
                   r: "Si vous débutez, notre chaîne YouTube vous permet de faire vos premiers pas. Pour une méthode de A à Z, notre communauté d'entraide ou notre accompagnement individuel vous donneront le cadre nécessaire."
                 },
                 {
-                  q: "Faut-il connaitre V-Ray, Enscape ou l'IA avant de commencer un accompagnement ?",
-                  r: "Non, notre méthode s'adapte à votre niveau. Nous ne reprenons pas depuis le début absolu mais depuis votre début, à partir de vos connaissances réelles, pour y intégrer la 3D et l'IA et perfectionner vos rendus."
+                  q: "Faut-il déjà maîtriser la 3D ou l'IA pour commencer ?",
+                  r: "Non. Nous partons de là où vous en êtes, de vos outils actuels et de vos projets, pour avancer à votre rythme. Que vous débutiez ou que vous ayez déjà des bases, l'accompagnement s'adapte à votre niveau et à vos objectifs."
                 },
                 {
                   q: "L'intelligence artificielle va-t-elle remplacer les logiciels 3D ?",
-                  r: "L'IA est un accélérateur, pas un remplaçant. Elle s'intègre dans notre workflow de formation pour améliorer vos éclairages et tester des ambiances, mais vous gardez toujours la main sur vos volumes et votre conception de base."
+                  r: "Elle en remplace déjà certains usages : une ambiance, une image d'intention ou une variante de matériau s'obtiennent aujourd'hui plus vite avec l'IA qu'avec un rendu classique. Mais dès qu'il faut des dimensions justes, des plans fiables, une maquette exploitable ou un projet qui se construit, les logiciels spécialisés restent indispensables. Nous vous apprenons à utiliser chacun là où il est le plus efficace."
                 },
                 {
                   q: "J'ai une question précise ou un projet spécifique, comment vous contacter ?",
