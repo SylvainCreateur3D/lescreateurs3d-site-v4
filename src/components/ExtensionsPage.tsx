@@ -29,6 +29,8 @@ import {
 
 interface ExtensionsPageProps {
   onGoBack: () => void;
+  /** Intégrée dans la page Outils : sans bouton retour, titre ni animation. */
+  embedded?: boolean;
 }
 
 const SUITES: {
@@ -133,7 +135,7 @@ const SUITES: {
 // Packs réunis dans IzyStudio Complet (Landscape se vend à part).
 const SUITE_KEYS: PackKey[] = ['configurators', 'modeling', 'media', 'control'];
 
-export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
+export default function ExtensionsPage({ onGoBack, embedded = false }: ExtensionsPageProps) {
   // Prix hors taxes ; la TVA du pays de l'acheteur est ajoutée sur la page de paiement Stripe.
   const priceOf = (key: PackKey) => formatPrice(PRICES_HT[key]);
   // Pays du visiteur : estimation immédiate d'après la langue du navigateur, affinée par son adresse IP, modifiable à la main.
@@ -178,15 +180,16 @@ export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-r from-amber-300 via-indigo-200 to-cyan-200 opacity-20 blur-[130px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-0 -left-40 w-[600px] h-[600px] bg-amber-400/10 blur-[150px] rounded-full pointer-events-none -z-10" />
 
-      <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
+      <div className={`max-w-7xl mx-auto px-6 ${embedded ? 'pb-12 md:pb-16' : 'py-12 md:py-16'}`}>
 
+        {!embedded && (<>
         {/* Back Button */}
         <button
           onClick={onGoBack}
           className="group inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-slate-600 hover:text-slate-900 bg-white rounded-full border border-slate-200 shadow-sm transition-all hover:shadow-md mb-8 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Retour à l'accueil
+          Retour à Nos outils
         </button>
 
         {/* Hero */}
@@ -237,6 +240,7 @@ export default function ExtensionsPage({ onGoBack }: ExtensionsPageProps) {
             />
           </div>
         </motion.section>
+        </>)}
 
         {/* Pack complet, mis en avant */}
         <motion.section
