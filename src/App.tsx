@@ -1,6 +1,7 @@
 import { motion, useInView } from 'motion/react';
 import { useState, useEffect, useRef } from 'react';
 import LogicielsPage from './components/LogicielsPage';
+import OutilsPage from './components/OutilsPage';
 import ExtensionsPage from './components/ExtensionsPage';
 import LegalPage, { type LegalKind } from './components/LegalPage';
 import AdminStatsPage from './components/AdminStatsPage';
@@ -56,7 +57,7 @@ function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number, s
 
 export default function App() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [currentPage, setCurrentPage] = useState<'home' | 'logiciels' | 'formations' | 'admin' | 'extensions' | LegalKind>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'logiciels' | 'formations' | 'admin' | 'extensions' | 'outils' | LegalKind>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Track page views on page changes
@@ -177,6 +178,12 @@ export default function App() {
     };
     const handleHashChange = () => {
       const path = window.location.pathname.replace(/\/+$/, '');
+      // Page « Nos outils » : regroupe les outils SketchUp et en ligne ; Nos logiciels et Extensions en sont les pages de détail.
+      if (path === '/outils' || window.location.hash === '#outils') {
+        setCurrentPage('outils');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
       if (path === '/extensions') {
         setCurrentPage('extensions');
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -229,12 +236,14 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const navigateTo = (page: 'home' | 'logiciels' | 'formations' | 'admin' | 'extensions', hash?: string) => {
+  const navigateTo = (page: 'home' | 'logiciels' | 'formations' | 'admin' | 'extensions' | 'outils', hash?: string) => {
     setMobileMenuOpen(false);
     // Depuis une page légale (/cgv…) : on revient à la racine du site avant de changer de page.
     const leavingPath = window.location.pathname !== '/';
     if (leavingPath) window.history.replaceState(null, '', '/' + window.location.search);
-    if (page === 'logiciels') {
+    if (page === 'outils') {
+      window.location.hash = '#outils';
+    } else if (page === 'logiciels') {
       window.location.hash = '#logiciels';
     } else if (page === 'extensions') {
       window.location.hash = '#extensions';
@@ -305,8 +314,7 @@ export default function App() {
             <nav className="hidden md:flex items-center gap-6">
               <button onClick={() => navigateTo('home', '#accompagnements')} className={`text-sm font-bold cursor-pointer transition-all ${currentPage === 'home' ? 'text-white hover:text-blue-200' : 'text-blue-100 hover:text-white'}`}>Nos accompagnements & formations</button>
               <a href="https://lakahut.com/j/lescreateurs3d?l=mon-site" target="_blank" rel="noopener noreferrer" className="text-sm font-black cursor-pointer transition-all px-3 py-1 rounded-full text-blue-100 hover:text-white hover:bg-white/5">Communauté</a>
-              <button onClick={() => navigateTo('logiciels')} className={`text-sm font-black cursor-pointer transition-all px-3 py-1 rounded-full ${currentPage === 'logiciels' ? 'bg-[#06bcbf] text-white ring-2 ring-white/10 shadow-md' : 'text-blue-100 hover:text-white hover:bg-white/5'}`}>Nos logiciels</button>
-              <button onClick={() => navigateTo('extensions')} className={`text-sm font-black cursor-pointer transition-all px-3 py-1 rounded-full ${currentPage === 'extensions' ? 'bg-amber-500 text-white ring-2 ring-white/10 shadow-md' : 'text-blue-100 hover:text-white hover:bg-white/5'}`}>Extensions SketchUp</button>
+              <button onClick={() => navigateTo('outils')} className={`text-sm font-black cursor-pointer transition-all px-3 py-1 rounded-full ${currentPage === 'outils' || currentPage === 'logiciels' || currentPage === 'extensions' ? 'bg-[#06bcbf] text-white ring-2 ring-white/10 shadow-md' : 'text-blue-100 hover:text-white hover:bg-white/5'}`}>Nos outils</button>
             </nav>
             
             <div className="flex items-center gap-3">
@@ -340,16 +348,10 @@ export default function App() {
               </button>
               <a href="https://lakahut.com/j/lescreateurs3d?l=mon-site" target="_blank" rel="noopener noreferrer" className="block text-left w-full text-lg font-black text-[#06bcbf] hover:text-cyan-300 py-2 border-t border-white/10">Communauté</a>
               <button
-                onClick={() => navigateTo('logiciels')}
+                onClick={() => navigateTo('outils')}
                 className="block text-left w-full text-lg font-black text-white hover:text-blue-200 py-2 border-t border-white/10"
               >
-                Nos logiciels
-              </button>
-              <button
-                onClick={() => navigateTo('extensions')}
-                className="block text-left w-full text-lg font-black text-amber-300 hover:text-amber-200 py-2 border-t border-white/10"
-              >
-                Extensions SketchUp
+                Nos outils
               </button>
               <button 
                 onClick={() => {
@@ -1048,10 +1050,13 @@ export default function App() {
           </>
         )}
         {currentPage === 'logiciels' && (
-          <LogicielsPage onGoBack={() => navigateTo('home')} />
+          <LogicielsPage onGoBack={() => navigateTo('outils')} />
         )}
         {currentPage === 'extensions' && (
-          <ExtensionsPage onGoBack={() => navigateTo('home')} />
+          <ExtensionsPage onGoBack={() => navigateTo('outils')} />
+        )}
+        {currentPage === 'outils' && (
+          <OutilsPage onGoBack={() => navigateTo('home')} />
         )}
         {currentPage === 'admin' && (
           <AdminStatsPage onGoBack={() => navigateTo('home')} />

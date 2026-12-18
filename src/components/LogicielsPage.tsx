@@ -25,9 +25,11 @@ import {
 
 interface LogicielsPageProps {
   onGoBack: () => void;
+  /** Intégrée dans la page Outils : sans bouton retour ni titre de page. */
+  embedded?: boolean;
 }
 
-export default function LogicielsPage({ onGoBack }: LogicielsPageProps) {
+export default function LogicielsPage({ onGoBack, embedded = false }: LogicielsPageProps) {
   return (
     <div className="relative overflow-hidden bg-slate-50">
       
@@ -37,15 +39,16 @@ export default function LogicielsPage({ onGoBack }: LogicielsPageProps) {
       <div className="absolute bottom-0 -left-40 w-[600px] h-[600px] bg-amber-400/10 blur-[150px] rounded-full pointer-events-none -z-10" />
 
       {/* Main container */}
-      <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
+      <div className={`max-w-7xl mx-auto px-6 ${embedded ? 'pb-12 md:pb-16' : 'py-12 md:py-16'}`}>
         
+        {!embedded && (<>
         {/* Back Button */}
         <button 
           onClick={onGoBack}
           className="group inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-slate-600 hover:text-slate-900 bg-white rounded-full border border-slate-200 shadow-sm transition-all hover:shadow-md mb-8 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Retour à l'accueil
+          Retour à Nos outils
         </button>
 
         {/* Hero Section */}
@@ -63,6 +66,7 @@ export default function LogicielsPage({ onGoBack }: LogicielsPageProps) {
             Commençables gratuitement (grâce à nos versions d'accès libre), ils fonctionnent en parfaite synergie et ne nécessitent d'ailleurs qu'un seul et unique abonnement unifié pour les professionnels qui souhaitent exploiter toutes leurs fonctionnalités avancées.
           </p>
         </div>
+        </>)}
 
         {/* ==================== BLOC 1 — IZYPANO ==================== */}
         <section className="bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20 md:mb-28">
