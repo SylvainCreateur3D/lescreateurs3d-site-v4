@@ -285,7 +285,7 @@ export default function OutilsPage({ onGoBack }: OutilsPageProps) {
         {/* Avant / après izyrender */}
         <div className="mt-8 grid grid-cols-1 items-center gap-8 rounded-[2rem] border border-slate-200 bg-white p-6 md:grid-cols-[1fr_1.4fr] md:p-8">
           <div className="flex flex-col gap-3">
-            <span className="text-base font-extrabold text-[#1d4ed8]">Même projet, même maison</span>
+            <span className="text-base font-extrabold text-[#1d4ed8]">Même projet, même vue</span>
             <p className="text-2xl md:text-3xl font-extrabold leading-tight text-slate-900">La différence, c'est izyrender.</p>
             <p className="text-base font-semibold leading-relaxed text-slate-600">
               L'export SketchUp suffit pour publier. Avec izyrender, votre client découvre un projet réaliste, sans aucun
@@ -511,9 +511,9 @@ function DemoFrame({ title, url, color, allow }: { title: string; url: string; c
 }
 
 function BeforeAfter() {
-  // Même maison que dans l'animation : export SketchUp à gauche, rendu izyrender à droite (curseur glissant).
+  // Même séjour : export SketchUp à gauche, rendu izyrender à droite (curseur glissant).
   return (
-    <div className="aspect-[720/304] overflow-hidden rounded-2xl bg-[#0b0d12] shadow-lg">
+    <div className="aspect-[1403/789] overflow-hidden rounded-2xl bg-[#0b0d12] shadow-lg">
       <iframe
         src="/izyrender-avant-apres.html"
         title="Comparer l'export SketchUp et le rendu izyrender"
