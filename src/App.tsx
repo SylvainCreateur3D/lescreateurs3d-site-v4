@@ -22,9 +22,11 @@ import {
   GraduationCap,
   TrendingUp,
   Award,
-  Zap,
   Menu,
-  X
+  X,
+  FileText,
+  Presentation,
+  Repeat
 } from 'lucide-react';
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number, suffix?: string, duration?: number }) {
@@ -504,8 +506,8 @@ export default function App() {
           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-100/50 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="text-center mb-20 reveal">
-              <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">3 espaces pour vous former, à votre rythme.</h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto font-medium">Parce qu'on ne passe pas de la découverte d'un logiciel 3D à une présentation de projet parfaite en un jour, nous avons structuré pour vous cet écosystème progressif.</p>
+              <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">3 endroits où nous retrouver.</h2>
+              <p className="text-xl text-slate-600 max-w-3xl mx-auto font-medium">On s'est sûrement croisés sur YouTube. On peut aussi échanger dans la communauté, puis travailler ensemble sur vos projets, en formation ou en accompagnement.</p>
             </div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative">
@@ -523,8 +525,8 @@ export default function App() {
                   <div className="w-[88px] h-[88px] mx-auto bg-slate-50 group-hover:bg-red-50 rounded-2xl flex items-center justify-center mb-8 border border-slate-100 shadow-sm transition-colors">
                     <Youtube className="w-10 h-10 text-slate-400 group-hover:text-red-500 transition-colors" />
                   </div>
-                  <h3 className="text-xl font-extrabold mb-3 text-slate-900 group-hover:text-red-600 transition-colors">1. YouTube (La Découverte)</h3>
-                  <p className="text-slate-600 text-sm font-medium leading-relaxed">Sur la chaîne YouTube Les créateurs 3D, familiarisez-vous avec la 3D et l'IA. Piochez des astuces techniques pour mieux modéliser, texturer ou éclairer vos espaces.</p>
+                  <h3 className="text-xl font-extrabold mb-3 text-slate-900 group-hover:text-red-600 transition-colors">1. YouTube (On se découvre)</h3>
+                  <p className="text-slate-600 text-sm font-medium leading-relaxed">C'est sans doute là qu'on s'est rencontrés : des astuces SketchUp, rendu et IA pour mieux modéliser, texturer et éclairer vos espaces.</p>
                 </div>
               </a>
               
@@ -539,8 +541,8 @@ export default function App() {
                   <div className="w-[88px] h-[88px] mx-auto bg-slate-50 group-hover:bg-blue-50 rounded-2xl flex items-center justify-center mb-8 border border-slate-100 shadow-sm transition-colors">
                     <Users className="w-10 h-10 text-slate-400 group-hover:text-blue-600 transition-colors" />
                   </div>
-                  <h3 className="text-xl font-extrabold mb-3 text-slate-900 group-hover:text-blue-600 transition-colors">2. La Communauté (L'Entraide)</h3>
-                  <p className="text-slate-600 text-sm font-medium leading-relaxed">Vous bloquez sur un rendu ou un détail technique ? Rejoignez l'espace gratuit pour poser vos questions et obtenir les retours d'autres créateurs et professionnels.</p>
+                  <h3 className="text-xl font-extrabold mb-3 text-slate-900 group-hover:text-blue-600 transition-colors">2. La Communauté (On échange)</h3>
+                  <p className="text-slate-600 text-sm font-medium leading-relaxed">Posez vos questions, montrez vos rendus, échangez avec d'autres architectes et créateurs. C'est gratuit, et nous y sommes présents.</p>
                 </div>
               </a>
 
@@ -554,8 +556,8 @@ export default function App() {
                   <div className="w-[88px] h-[88px] mx-auto bg-orange-50 group-hover:bg-orange-100/50 rounded-2xl flex items-center justify-center mb-8 border border-orange-100 shadow-sm transition-colors">
                     <TrendingUp className="w-10 h-10 text-orange-500" />
                   </div>
-                  <h3 className="text-xl font-extrabold mb-3 text-slate-900 group-hover:text-orange-600 transition-colors">3. Accompagnements (Le Coaching)</h3>
-                  <p className="text-slate-600 text-sm font-medium leading-relaxed">Arrêtez de tâtonner. Un suivi individuel sur-mesure sur vos propres projets avec un cadre clair pour produire de magnifiques visuels d'espaces, sans stress.</p>
+                  <h3 className="text-xl font-extrabold mb-3 text-slate-900 group-hover:text-orange-600 transition-colors">3. Formations & accompagnements (On travaille ensemble)</h3>
+                  <p className="text-slate-600 text-sm font-medium leading-relaxed">Formations, accompagnement individuel, coaching : on avance ensemble sur vos propres projets, avec un cadre clair et des retours personnalisés.</p>
                 </div>
               </a>
             </div>
@@ -597,26 +599,26 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-6">
             {/* Manifeste */}
             <div className="text-center mb-20 reveal">
-              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8 tracking-tight">Votre 3D n’a pas besoin de plus d’outils. Elle a besoin de plus de méthode.</h2>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8 tracking-tight">Vos projets ont besoin des bons outils. Et vous, de la bonne méthode.</h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-medium">
-                Regarder des tutos permet de démarrer. Tester l'IA permet d'aller plus vite. Mais sans cadre, on finit par s'éparpiller et perdre des heures sur ses projets. Ici, le but n'est pas d'empiler les outils. C'est d'apprendre à bien s'en servir pour produire de belles images, sans stress.
+                Nous utilisons l'IA tous les jours, mais pas n'importe comment. Nous vous formons aux bons outils, l'IA comprise, et surtout à la méthode pour mener vos projets de bout en bout : 3D, images, maquettes, plans, mise en page et présentation au client.
               </p>
             </div>
 
             {/* Pas ici */}
             <div className="mt-20 bg-slate-900 rounded-[2.5rem] p-8 md:p-12 text-white">
-               <h3 className="text-2xl md:text-3xl font-extrabold mb-10 text-center">Ce que vous ne trouverez pas ici</h3>
+               <h3 className="text-2xl md:text-3xl font-extrabold mb-10 text-center">Ce que vous trouverez ici</h3>
                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
                  {[
-                   "De la magie artificielle (l'IA ne fait pas tout le projet à votre place).",
-                   "Une avalanche de vidéos sans aucun lien entre elles.",
-                   "De la théorie abstraite, déconnectée de vos vrais chantiers d'aménagement.",
-                   "Du jargon technique compliqué pour vous impressionner.",
-                   "Des cours où vous êtes laissé complètement seul face à votre écran."
+                   "L'IA utilisée avec méthode, pour gagner du temps sans perdre la main sur le projet.",
+                   "Des formations aux bons outils : SketchUp, rendu, IA, et nos propres extensions.",
+                   "Une méthode pas à pas, appliquée à de vrais projets d'architecture et d'aménagement.",
+                   "Des explications claires, sans jargon.",
+                   "Quelqu'un pour vous répondre quand vous bloquez."
                  ].map((item, i) => (
                     <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors">
-                      <div className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center shrink-0">
-                         <span className="text-slate-400 font-bold">×</span>
+                      <div className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
+                         <span className="text-emerald-400 font-bold">✓</span>
                       </div>
                       <p className="font-medium text-slate-300">{item}</p>
                     </div>
@@ -779,14 +781,6 @@ export default function App() {
                       Demander un entretien personnalisé
                       <ArrowRight className="w-5 h-5" />
                     </button>
-                    <a 
-                      href="https://lescreateurs3d.systeme.io/parcours_archi" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="px-8 py-5 text-blue-600 bg-blue-50 hover:bg-blue-100 font-extrabold rounded-full active:scale-95 transition-all flex items-center justify-center gap-2 text-center"
-                    >
-                      Voir le contenu & les prix
-                    </a>
                   </div>
                 </div>
               </div>
@@ -850,15 +844,15 @@ export default function App() {
               <div className="reveal">
                 <h2 className="text-3xl font-extrabold text-slate-900 mb-6 tracking-tight">Une méthode d'accompagnement simple en 4 étapes</h2>
                 <p className="text-lg text-slate-600 mb-8 font-medium leading-relaxed">
-                  L'accompagnement est pensé pour simplifier votre quotidien : de la création de la 3D jusqu'à l'image finale que vous allez présenter.
+                  Si vous choisissez d'être accompagné par Les Créateurs 3D, voici comment ça se passe.
                 </p>
               </div>
               <div className="space-y-4">
                  {[
-                   "1. Le diagnostic : Faire le point sur votre façon de travailler aujourd'hui.",
-                   "2. Le tri : Garder uniquement les méthodes et les outils qui vous sont vraiment utiles.",
-                   "3. La routine : Mettre en place votre méthode de création étape par étape (3D + IA).",
-                   "4. Le rendu : Apprendre à créer des images qui marquent et qui servent votre communication."
+                   "Le diagnostic : on fait le point sur votre façon de travailler et sur vos objectifs.",
+                   "Le tri : on garde uniquement les méthodes et les outils qui vous seront vraiment utiles.",
+                   "Votre méthode : on met en place une façon de travailler adaptée à vous et à vos objectifs.",
+                   "L'autonomie : vous menez vos projets de bout en bout, sur tous les supports : 3D, images, maquettes, plans, mise en page, communication visuelle."
                  ].map((step, i) => (
                     <div key={i} className="flex items-center gap-4 bg-white p-5 rounded-2xl border border-slate-100 shadow-sm reveal" style={{ transitionDelay: `${i * 100}ms` }}>
                       <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-bold flex items-center justify-center shrink-0">{i + 1}</div>
@@ -871,88 +865,41 @@ export default function App() {
         </section>
 
         {/* AI Integration Section */}
-        <section id="ia" className="py-20 relative">
+        <section id="ia" className="pt-20 pb-8 relative">
           <div className="max-w-7xl mx-auto px-6 relative z-10">
-            <div className="bg-white rounded-[2.5rem] p-6 md:p-12 shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col lg:flex-row items-center gap-16 overflow-hidden relative">
+            <div className="bg-white rounded-[2.5rem] p-6 md:p-12 shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden relative">
               <div className="absolute top-[-50%] right-[-10%] w-[80%] h-[150%] bg-gradient-to-l from-orange-50 via-violet-50 to-transparent pointer-events-none -z-10"></div>
               
-              <div className="lg:w-1/2 relative z-10 reveal">
+              <div className="relative z-10 reveal">
                 <span className="inline-flex items-center gap-2 text-orange-600 font-extrabold text-sm tracking-wider uppercase mb-4">
                   <Sparkles className="w-5 h-5" /> 3D & Intelligence Artificielle
                 </span>
-                <h2 className="text-4xl md:text-5xl font-extrabold mb-6 leading-tight text-slate-900">
+                <h2 className="max-w-3xl text-4xl md:text-5xl font-extrabold mb-6 leading-tight text-slate-900">
                   Utilisez l'IA comme un allié, pas comme un gadget.
                 </h2>
-                <p className="text-xl text-slate-600 mb-8 leading-relaxed font-medium">
-                  L'IA n'est pas là pour faire vos projets à votre place, mais pour vous aider à faire mieux et plus vite. Apprenez à vous en servir au bon moment : pour essayer des ambiances, explorer des matériaux, améliorer votre travail, tout en gardant le contrôle complet sur vos créations.
+                <p className="max-w-3xl text-xl text-slate-600 mb-8 leading-relaxed font-medium">
+                  L'IA n'est pas là pour faire vos projets à votre place, mais pour vous aider à faire mieux et plus vite. Apprenez à vous en servir au bon moment, à chaque étape du projet, en gardant la main sur vos choix.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   <div className="bg-slate-50 border border-slate-100 rounded-2xl p-5">
                     <Shapes className="w-8 h-8 text-blue-600 mb-4" />
-                    <h4 className="font-extrabold text-lg mb-2 text-slate-900">Tester des ambiances</h4>
-                    <p className="text-sm text-slate-600 font-medium">Essayez différentes lumières et couleurs en quelques secondes pour nourrir vos projets d'aménagement.</p>
+                    <h4 className="font-extrabold text-lg mb-2 text-slate-900">Explorer plus d'idées</h4>
+                    <p className="text-sm text-slate-600 font-medium">Variantes d'ambiance, de matériaux ou d'aménagement dès l'esquisse, pour choisir plus vite avec votre client.</p>
                   </div>
                   <div className="bg-slate-50 border border-slate-100 rounded-2xl p-5">
-                    <MonitorPlay className="w-8 h-8 text-violet-600 mb-4" />
-                    <h4 className="font-extrabold text-lg mb-2 text-slate-900">Trouver les bonnes matières</h4>
-                    <p className="text-sm text-slate-600 font-medium">Ajoutez instantanément du relief à votre modèle 3D avec des propositions réalistes de bois, de métaux ou de tissus.</p>
+                    <FileText className="w-8 h-8 text-violet-600 mb-4" />
+                    <h4 className="font-extrabold text-lg mb-2 text-slate-900">Alléger l'administratif</h4>
+                    <p className="text-sm text-slate-600 font-medium">Notices, descriptifs, comptes rendus, mails clients : l'IA prépare le premier jet, vous relisez et validez.</p>
                   </div>
-                  <div className="bg-slate-50 border border-slate-100 rounded-2xl p-5 sm:col-span-2">
-                    <Sparkles className="w-8 h-8 text-amber-500 mb-4" />
-                    <h4 className="font-extrabold text-lg mb-2 text-slate-900">Améliorer vos rendus (AI Enhancing)</h4>
-                    <p className="text-sm text-slate-600 font-medium">Sublimez instantanément vos images de synthèse. L'IA analyse les détails pour corriger les imperfections, augmenter la netteté et accentuer le photoréalisme des matières sans nouveau temps de calcul.</p>
+                  <div className="bg-slate-50 border border-slate-100 rounded-2xl p-5">
+                    <Repeat className="w-8 h-8 text-emerald-600 mb-4" />
+                    <h4 className="font-extrabold text-lg mb-2 text-slate-900">Automatiser les tâches répétitives</h4>
+                    <p className="text-sm text-slate-600 font-medium">Organiser, renommer, préparer les fichiers et les exports : l'IA et nos extensions s'occupent des gestes répétitifs.</p>
                   </div>
-                </div>
-              </div>
- 
-              <div className="lg:w-1/2 w-full relative z-10 reveal" style={{ transitionDelay: '150ms' }}>
-                <div className="aspect-square relative flex items-center justify-center">
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-violet-400 to-orange-400 rounded-full blur-[80px] opacity-20"></div>
-                  
-                  <div className="relative z-10 w-full max-w-md bg-white border border-slate-100 rounded-[2rem] p-8 shadow-2xl">
-                    <div className="flex justify-between items-center mb-6 pb-5 border-b border-slate-100">
-                      <div className="flex items-center gap-5">
-                        <div className="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center">
-                          <Shapes className="w-7 h-7 text-slate-600" />
-                        </div>
-                        <div>
-                          <p className="font-extrabold text-slate-900 text-lg">Votre base 3D</p>
-                          <p className="text-sm text-slate-500 font-medium">Volume, échelle et mobilier</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex justify-between items-center mb-6 pb-5 border-b border-slate-100">
-                      <div className="flex items-center gap-5">
-                        <div className="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center">
-                          <Zap className="w-7 h-7 text-indigo-600" />
-                        </div>
-                        <div>
-                          <p className="font-extrabold text-slate-900 text-lg">Rendu rapide</p>
-                          <p className="text-sm text-slate-500 font-medium">Cadrage, éclairage & prévisualisation</p>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div className="flex justify-center items-center mb-6 relative">
-                       <div className="absolute w-1 h-14 bg-gradient-to-b from-slate-200 to-violet-200 -z-10"></div>
-                       <div className="bg-white border border-violet-100 shadow-lg shadow-violet-500/10 px-6 py-3 rounded-full text-sm font-extrabold text-violet-600 flex items-center gap-2">
-                          <Sparkles className="w-4 h-4" />
-                          BOOST IA
-                       </div>
-                    </div>
-                    
-                    <div className="flex justify-between items-center pt-2">
-                      <div className="flex items-center gap-5">
-                        <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-yellow-400 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/30">
-                          <Sparkles className="w-7 h-7 text-white mix-blend-overlay" />
-                        </div>
-                        <div>
-                          <p className="font-extrabold text-slate-900 text-xl">Image finale réaliste</p>
-                          <p className="text-sm text-orange-600 font-bold">Projet immédiatement compris</p>
-                        </div>
-                      </div>
-                    </div>
+                  <div className="bg-slate-50 border border-slate-100 rounded-2xl p-5">
+                    <Presentation className="w-8 h-8 text-amber-500 mb-4" />
+                    <h4 className="font-extrabold text-lg mb-2 text-slate-900">Mieux présenter vos projets</h4>
+                    <p className="text-sm text-slate-600 font-medium">Textes de présentation, planches, posts pour vos réseaux, images retouchées : une communication soignée, sans y passer vos soirées.</p>
                   </div>
                 </div>
               </div>
@@ -962,7 +909,7 @@ export default function App() {
         </section>
 
         {/* Free Community Hub */}
-        <section id="communaute" className="py-20">
+        <section id="communaute" className="pt-12 pb-20">
           <div className="max-w-4xl mx-auto px-6 text-center reveal">
             <div className="w-24 h-24 bg-blue-100/50 rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-sm border border-blue-100 rotate-3">
               <MessageCircle className="w-10 h-10 text-blue-600" />
