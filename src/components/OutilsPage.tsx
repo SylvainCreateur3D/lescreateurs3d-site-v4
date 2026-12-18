@@ -1,6 +1,6 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Check, ChevronDown, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Maximize2, Minimize2, Play } from 'lucide-react';
 import { buyUrl, PRICES_HT, formatPrice, PAYMENT_AVAILABLE, COMING_SOON, type PackKey } from '../lib/payments';
 
 interface OutilsPageProps {
@@ -512,14 +512,58 @@ function DemoFrame({ title, url, color, allow }: { title: string; url: string; c
 
 function BeforeAfter() {
   // Même séjour : export SketchUp à gauche, rendu izyrender à droite (curseur glissant).
+  // Plein écran : le comparatif couvre la fenêtre, et passe en vrai plein écran si le navigateur l'accepte.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [full, setFull] = useState(false);
+
+  useEffect(() => {
+    if (!full) return;
+    const box = boxRef.current;
+    box?.requestFullscreen?.().catch(() => {});
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setFull(false);
+    const onChange = () => !document.fullscreenElement && setFull(false);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('fullscreenchange', onChange);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+  }, [full]);
+
   return (
-    <div className="aspect-[1403/789] overflow-hidden rounded-2xl bg-[#0b0d12] shadow-lg">
-      <iframe
-        src="/izyrender-avant-apres.html"
-        title="Comparer l'export SketchUp et le rendu izyrender"
-        loading="lazy"
-        className="h-full w-full border-0"
-      />
+    <div
+      ref={boxRef}
+      className={
+        full
+          ? 'fixed inset-0 z-[2147483647] flex items-center justify-center bg-black p-2 sm:p-6'
+          : 'relative'
+      }
+    >
+      <div
+        className={`relative overflow-hidden bg-[#0b0d12] ${
+          full ? 'aspect-[1403/789] w-full max-w-[calc((100vh-3rem)*1403/789)]' : 'aspect-[1403/789] rounded-2xl shadow-lg'
+        }`}
+      >
+        <iframe
+          src="/izyrender-avant-apres.html"
+          title="Comparer l'export SketchUp et le rendu izyrender"
+          loading="lazy"
+          className="h-full w-full border-0"
+        />
+        <button
+          type="button"
+          onClick={() => setFull((f) => !f)}
+          aria-label={full ? 'Quitter le plein écran' : 'Afficher le comparatif en plein écran'}
+          title={full ? 'Quitter le plein écran' : 'Plein écran'}
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-black/55 text-white transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-white"
+        >
+          {full ? <Minimize2 className="h-5 w-5" /> : <Maximize2 className="h-5 w-5" />}
+        </button>
+      </div>
     </div>
   );
 }
