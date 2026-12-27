@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 // @ts-expect-error - Vite handles PNG imports but TypeScript requires declaration file
 import izyProjectImg from '../assets/images/hero_visual_welcome_1780947040226.png';
@@ -12,7 +13,6 @@ import {
   RotateCw, 
   Share2, 
   Maximize2, 
-  ArrowLeft,
   Compass,
   Laptop,
   Check,
@@ -29,8 +29,62 @@ interface LogicielsPageProps {
   embedded?: boolean;
 }
 
+// Même barre que sur les pages izystudio, izylandscape et izyrender.
+const TOOLS = [
+  { id: 'logiciels-izypano', label: 'izypano', color: '#0e7f81' },
+  { id: 'logiciels-izy3d', label: 'izy3d', color: '#c2413f' },
+  { id: 'logiciels-izyproject', label: 'izyproject', color: '#8a6d0b' },
+];
+
+function ToolsBar({ onGoBack }: { onGoBack: () => void }) {
+  const [active, setActive] = useState('');
+  useEffect(() => {
+    const update = () => {
+      let current = '';
+      for (const t of TOOLS) {
+        const el = document.getElementById(t.id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.45) current = t.id;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  return (
+    <nav aria-label="Les outils en ligne" className="sticky top-20 z-40 border-b border-slate-200 bg-white">
+      <div className="mx-auto flex max-w-7xl justify-between gap-1 px-3 text-sm sm:justify-start sm:px-6 sm:text-[15px]">
+        <button
+          type="button"
+          onClick={onGoBack}
+          className="flex min-h-[46px] cursor-pointer items-center whitespace-nowrap px-1.5 font-bold text-blue-700 underline-offset-4 hover:underline sm:mr-3 sm:pl-0"
+        >
+          <span aria-hidden="true">‹&nbsp;</span>
+          <span className="hidden sm:inline">Tous les outils</span>
+          <span className="sm:hidden">Outils</span>
+        </button>
+        {TOOLS.map((t) => (
+          <a
+            key={t.id}
+            href={`#${t.id}`}
+            aria-current={active === t.id ? 'true' : undefined}
+            className={`flex min-h-[46px] items-center border-b-[3px] px-1.5 pt-[3px] sm:px-3.5 ${
+              active === t.id ? 'font-extrabold text-slate-900' : 'border-transparent font-semibold text-slate-600 hover:border-slate-300 hover:text-slate-900'
+            }`}
+            style={active === t.id ? { borderColor: t.color } : undefined}
+          >
+            {t.label}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 export default function LogicielsPage({ onGoBack, embedded = false }: LogicielsPageProps) {
   return (
+    <>
+    {!embedded && <ToolsBar onGoBack={onGoBack} />}
     <div className="relative overflow-hidden bg-slate-50">
       
       {/* Background radial blurs */}
@@ -42,15 +96,6 @@ export default function LogicielsPage({ onGoBack, embedded = false }: LogicielsP
       <div className={`max-w-7xl mx-auto px-6 ${embedded ? 'pb-12 md:pb-16' : 'py-12 md:py-16'}`}>
         
         {!embedded && (<>
-        {/* Back Button */}
-        <button 
-          onClick={onGoBack}
-          className="group inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-slate-600 hover:text-slate-900 bg-white rounded-full border border-slate-200 shadow-sm transition-all hover:shadow-md mb-8 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Retour à Nos outils
-        </button>
-
         {/* Hero Section */}
         <div className="text-center max-w-4xl mx-auto mb-20 md:mb-28">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 text-indigo-700 text-sm font-extrabold mb-6 border border-indigo-100 shadow-sm">
@@ -69,7 +114,7 @@ export default function LogicielsPage({ onGoBack, embedded = false }: LogicielsP
         </>)}
 
         {/* ==================== BLOC 1 — IZYPANO ==================== */}
-        <section className="bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20 md:mb-28">
+        <section id="logiciels-izypano" className="scroll-mt-40 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20 md:mb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-8 sm:p-12 items-center">
             
             {/* Column 1: Details */}
@@ -236,7 +281,7 @@ export default function LogicielsPage({ onGoBack, embedded = false }: LogicielsP
 
 
         {/* ==================== BLOC 2 — IZY3D ==================== */}
-        <section className="bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20">
+        <section id="logiciels-izy3d" className="scroll-mt-40 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-8 sm:p-12 items-center">
             
             {/* Column 1: Interactive 3D camera viewer iframe (Left on desktop) */}
@@ -391,7 +436,7 @@ export default function LogicielsPage({ onGoBack, embedded = false }: LogicielsP
 
 
         {/* ==================== BLOC 3 — IZYPROJECT ==================== */}
-        <section className="bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20">
+        <section id="logiciels-izyproject" className="scroll-mt-40 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-8 sm:p-12 items-center">
             
             {/* Column 1: Details */}
@@ -569,5 +614,6 @@ export default function LogicielsPage({ onGoBack, embedded = false }: LogicielsP
 
       </div>
     </div>
+    </>
   );
 }

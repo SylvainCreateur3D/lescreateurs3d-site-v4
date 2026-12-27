@@ -199,6 +199,11 @@ export default function App() {
       if (window.location.hash === '#logiciels') {
         setCurrentPage('logiciels');
         window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (window.location.hash.startsWith('#logiciels-')) {
+        // Lien direct vers un outil de la page (#logiciels-izy3d…) : la page doit être affichée avant de défiler.
+        const id = window.location.hash.slice(1);
+        setCurrentPage('logiciels');
+        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }), 100);
       } else if (window.location.hash === '#extensions') {
         setCurrentPage('extensions');
         window.scrollTo({ top: 0, behavior: 'instant' });
