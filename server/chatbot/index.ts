@@ -168,8 +168,53 @@ export async function chatHandler(req: Request, res: Response) {
     else if (err instanceof Anthropic.APIError) console.error(`[Chatbot] Erreur API ${err.status} :`, err.message);
     else console.error("[Chatbot] Erreur :", err);
     if (!res.writableEnded) {
+      if (isBudgetError(err)) {
+        res.write(`${wrote ? "\n\n" : ""}L'assistant n'est pas disponible pour le moment. Écrivez-nous à ${CONTACT}.`);
+        res.end();
+        return;
+      }
       res.write(`${wrote ? "\n\n" : ""}Désolé, l'assistant a rencontré un problème. Réessayez, ou écrivez-nous à ${CONTACT}.`);
       res.end();
     }
   }
+}
+
+// Plafond de dépenses du compte Claude atteint, ou crédits épuisés : l'API refuse toutes les questions.
+function isBudgetError(err: unknown): boolean {
+  return err instanceof Anthropic.APIError && /usage limit|spend limit|credit balance|billing/i.test(err.message ?? "");
+}
+
+// GET /api/chat/status : l'assistant peut-il répondre ? Utilisé par la vérification quotidienne
+// (script Windows de l'administrateur). Fait une toute petite requête à Claude, au plus une fois
+// toutes les 10 minutes par instance du serveur : environ 0,03 centime.
+let statusCache: { at: number; ok: boolean; raison: string } | null = null;
+
+export async function chatStatusHandler(_req: Request, res: Response) {
+  res.setHeader("Cache-Control", "no-store");
+  if (!process.env.ANTHROPIC_API_KEY) {
+    res.status(503).json({ ok: false, raison: "cle_absente" });
+    return;
+  }
+  if (!statusCache || Date.now() - statusCache.at > 10 * 60 * 1000) {
+    try {
+      await getClient().messages.create({
+        model: MODEL,
+        max_tokens: 16,
+        output_config: { effort: "low" },
+        messages: [{ role: "user", content: "Réponds seulement : ok" }],
+      });
+      statusCache = { at: Date.now(), ok: true, raison: "ok" };
+    } catch (err) {
+      const raison = isBudgetError(err)
+        ? "plafond_ou_credits"
+        : err instanceof Anthropic.AuthenticationError
+          ? "cle_refusee"
+          : err instanceof Anthropic.APIError
+            ? `erreur_api_${err.status}`
+            : "erreur";
+      console.error("[Chatbot] Vérification :", raison, err instanceof Error ? err.message : err);
+      statusCache = { at: Date.now(), ok: false, raison };
+    }
+  }
+  res.status(statusCache.ok ? 200 : 503).json({ ok: statusCache.ok, raison: statusCache.raison });
 }
