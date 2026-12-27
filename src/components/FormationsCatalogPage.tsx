@@ -319,27 +319,6 @@ export default function FormationsCatalogPage({ onGoBack }: FormationsCatalogPag
     }
   }, []);
 
-  // Masquer le widget Elfsight Chatbot sur cette page
-  useEffect(() => {
-    const styleEl = document.createElement('style');
-    styleEl.id = 'hide-elfsight-style';
-    styleEl.innerHTML = `
-      .elfsight-app-8e7e055c-5f4b-48e0-a9c8-55099bb7e86a,
-      [class*="8e7e055c-5f4b-48e0-a9c8-55099bb7e86a"],
-      [id*="8e7e055c-5f4b-48e0-a9c8-55099bb7e86a"] {
-        display: none !important;
-      }
-    `;
-    document.head.appendChild(styleEl);
-
-    return () => {
-      const existingStyle = document.getElementById('hide-elfsight-style');
-      if (existingStyle) {
-        existingStyle.remove();
-      }
-    };
-  }, []);
-
   // Handle Firebase Auth Session Persistence for FormationsCatalogPage
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(async (user) => {

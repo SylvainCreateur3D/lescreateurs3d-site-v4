@@ -5,6 +5,7 @@ import OutilsPage from './components/OutilsPage';
 import ExtensionsPage from './components/ExtensionsPage';
 import LegalPage, { type LegalKind } from './components/LegalPage';
 import AdminStatsPage from './components/AdminStatsPage';
+import ChatWidget from './components/ChatWidget';
 import { trackPageView, trackEvent } from './lib/analytics';
 import {
   ArrowRight,
@@ -66,108 +67,6 @@ export default function App() {
     if (currentPage !== 'admin') {
       trackPageView(currentPage);
     }
-  }, [currentPage]);
-
-  // Dynamic Elfsight visibility control
-  useEffect(() => {
-    let intervalId: any;
-    let observer: MutationObserver | null = null;
-    let styleEl: HTMLStyleElement | null = null;
-
-    const selectors = [
-      '.elfsight-app-8e7e055c-5f4b-48e0-a9c8-55099bb7e86a',
-      '[class*="8e7e055c-5f4b-48e0-a9c8-55099bb7e86a"]',
-      '[id*="8e7e055c-5f4b-48e0-a9c8-55099bb7e86a"]'
-    ];
-
-    const applyHiding = () => {
-      selectors.forEach(selector => {
-        try {
-          const elements = document.querySelectorAll(selector);
-          elements.forEach(el => {
-            const htmlEl = el as HTMLElement;
-            if (htmlEl && htmlEl.style.display !== 'none') {
-              htmlEl.style.setProperty('display', 'none', 'important');
-              htmlEl.style.setProperty('opacity', '0', 'important');
-              htmlEl.style.setProperty('visibility', 'hidden', 'important');
-              htmlEl.style.setProperty('pointer-events', 'none', 'important');
-            }
-          });
-        } catch (e) {
-          // ignore
-        }
-      });
-    };
-
-    const restoreVisibility = () => {
-      selectors.forEach(selector => {
-        try {
-          const elements = document.querySelectorAll(selector);
-          elements.forEach(el => {
-            const htmlEl = el as HTMLElement;
-            if (htmlEl) {
-              htmlEl.style.removeProperty('display');
-              htmlEl.style.removeProperty('opacity');
-              htmlEl.style.removeProperty('visibility');
-              htmlEl.style.removeProperty('pointer-events');
-            }
-          });
-        } catch (e) {
-          // ignore
-        }
-      });
-    };
-
-    if (currentPage === 'formations') {
-      // 1. Inject aggressive CSS to head (only targeting chatbot)
-      styleEl = document.createElement('style');
-      styleEl.id = 'app-hide-elfsight-style';
-      styleEl.innerHTML = `
-        .elfsight-app-8e7e055c-5f4b-48e0-a9c8-55099bb7e86a,
-        [class*="8e7e055c-5f4b-48e0-a9c8-55099bb7e86a"],
-        [id*="8e7e055c-5f4b-48e0-a9c8-55099bb7e86a"] {
-          display: none !important;
-          opacity: 0 !important;
-          visibility: hidden !important;
-          pointer-events: none !important;
-          width: 0 !important;
-          height: 0 !important;
-          max-width: 0 !important;
-          max-height: 0 !important;
-          transform: scale(0) !important;
-        }
-      `;
-      document.head.appendChild(styleEl);
-
-      // 2. Continuous enforcement via interval (catches dynamic additions)
-      intervalId = setInterval(applyHiding, 200);
-
-      // 3. High-performance observer for DOM changes
-      observer = new MutationObserver(() => {
-        applyHiding();
-      });
-      observer.observe(document.body, { childList: true, subtree: true });
-
-      // Apply immediately
-      applyHiding();
-    } else {
-      // Restore standard visibility when not on formations page
-      restoreVisibility();
-      const existingStyle = document.getElementById('app-hide-elfsight-style');
-      if (existingStyle) {
-        existingStyle.remove();
-      }
-    }
-
-    return () => {
-      if (intervalId) clearInterval(intervalId);
-      if (observer) observer.disconnect();
-      const existingStyle = document.getElementById('app-hide-elfsight-style');
-      if (existingStyle) {
-        existingStyle.remove();
-      }
-      restoreVisibility();
-    };
   }, [currentPage]);
 
   useEffect(() => {
@@ -1099,6 +998,7 @@ export default function App() {
           </div>
         </footer>
       )}
+      {currentPage !== 'admin' && <ChatWidget />}
     </div>
   );
 }

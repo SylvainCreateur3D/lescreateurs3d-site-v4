@@ -10,6 +10,7 @@ import { getApps, initializeApp as initializeAdminApp } from "firebase-admin/app
 import { getFirestore as getAdminFirestore } from "firebase-admin/firestore";
 import { initializeApp } from "firebase/app";
 import { getFirestore, doc, getDoc, collection, addDoc } from "firebase/firestore";
+import { chatHandler } from "./server/chatbot/index.js";
 
 // Load environment variables
 dotenv.config();
@@ -601,6 +602,9 @@ app.get("/api/pays", (req, res) => {
   res.set("Cache-Control", "private, no-store");
   res.json({ country: /^[A-Z]{2}$/.test(raw) ? raw : null });
 });
+
+// Assistant du site (bulle « Une question ? ») : voir server/chatbot/index.ts
+app.post("/api/chat", chatHandler);
 
 // 2. Courses APIs: Retrieve and update course mappings
 app.get("/api/courses", (req, res) => {

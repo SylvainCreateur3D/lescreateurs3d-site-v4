@@ -1,0 +1,25 @@
+# Page « Nos logiciels en ligne » (lescreateurs3d.com/#logiciels) : izypano, izy3d, izyproject
+
+Trois outils complémentaires pour présenter vos projets à vos clients de façon immersive, sans effort. Un compte = 3 logiciels liés. Ils se commencent gratuitement (versions d'accès libre) et un seul abonnement unifié (le Pro, voir les formules) donne toutes les fonctions avancées.
+
+## izypano : visites virtuelles 360° générées depuis SketchUp
+Web app 360°, extension SketchUp incluse.
+Le problème : une visite 360° est le meilleur support pour faire comprendre un projet, mais c'est normalement long, technique et coûteux (logiciels complexes, placement manuel de chaque point de navigation).
+La solution : une extension SketchUp qui transforme la 3D SketchUp en visite virtuelle 360° complète, navigable et partageable par un simple lien, en environ 5 minutes. L'IA peut aussi faire les rendus réalistes directement dans le logiciel.
+Comment ça marche : 1. placez des repères dans votre modèle SketchUp ; 2. cliquez sur « Exporter » dans le menu ; 3. votre visite est en ligne, prête à partager.
+Points forts : prête en moins de 5 minutes ; aucun matériel nécessaire ; hotspots de navigation et plans automatiques ; variantes de matériaux et de lumières intégrables ; rendus photoréalistes par IA intégrés (tester les ambiances en un clic) ; partage par lien, QR code ou iframe.
+Site : https://www.izypano.com — Démo : https://pano.izyshare.com/view/f6ddbc0ad8cc4661
+
+## izy3d : maquette 3D interactive dans le navigateur
+Le problème : envoyer un modèle 3D à un client non technicien est compliqué (fichiers lourds, logiciels à installer, formats incompatibles).
+La solution : une maquette interactive accessible dans le navigateur, sans aucune installation côté client. Il tourne, zoome, explore librement.
+Comment ça marche : 1. exportez votre modèle depuis SketchUp ; 2. importez-le sur izy3d ; 3. partagez le lien de consultation à votre client.
+Points forts : modèle 3D interactif dans un navigateur ; zéro installation pour vos clients ; avis et annotations collaboratifs sur la 3D ; réalité augmentée pour placer la 3D dans l'environnement réel ; hotspots informatifs ; idéal pour valider des choix techniques à distance.
+Démo : https://3d.izyshare.com/view/ecfa8d06-74e5-4564-8fec-f793e3d0fa53
+
+## izyproject : la page projet qui réunit tout pour vos clients
+izyproject rassemble les visites izypano et les maquettes izy3d sur une page de projet unique, élégante et partageable, que le client consulte d'un seul lien.
+On peut y ajouter des plans, des images, des vidéos, des devis, des budgets, des DCE, des PC ; proposer des choix de matériaux, des comparateurs d'images et des validations au client. Une messagerie privée est intégrée. Tout le projet est présenté sur une seule page, organisée du début à la fin du projet.
+Écosystème : une seule connexion pour les trois apps ; les visites izypano et les modèles izy3d sont détectés automatiquement dans izyproject, rien à réimporter. Portfolio professionnel créé en quelques clics à partir des projets existants.
+Bénéfices : un seul lien à envoyer au client ; décisions traçables, historique clair ; messagerie intégrée ; page au nom du cabinet ; portfolio généré en quelques clics.
+« izypano immerge, izy3d montre les détails, izyproject fait avancer le projet. »

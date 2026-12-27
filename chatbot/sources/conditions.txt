@@ -1,0 +1,26 @@
+# Conditions de vente, remboursement, confidentialité, éditeur (résumé des pages légales du site)
+
+Pages complètes : /cgv, /remboursement, /confidentialite, /mentions-legales.
+
+## Éditeur
+Sylvain DAUTELLE, nom commercial « Les Créateurs 3D », entrepreneur individuel (micro-entreprise), Paris. Contact : dautelle.sylvain@gmail.com. Le site est hébergé par Vercel.
+
+## Achat des outils SketchUp (quand les achats seront ouverts)
+- Les paiements sont traités par Stripe, via son service Link, revendeur officiel (« Vendu via Link ») : Stripe encaisse le paiement, applique la TVA du pays de l'acheteur et envoie le reçu et la facture.
+- Prix affichés en euros hors taxes, avec l'équivalent TTC pour la France ; la TVA du pays est ajoutée sur la page de paiement.
+- Livraison immédiate et dématérialisée : la clé de licence et les liens de téléchargement arrivent par e-mail, et la clé s'affiche à la fin de l'achat. Un achat suivant avec la même adresse e-mail complète la licence existante (même clé).
+- Licence personnelle, non cessible, sans limite de durée pour les outils achetés. Activable sur 2 ordinateurs au maximum ; un poste peut être libéré depuis la fenêtre de licence pour en activer un autre.
+- Mises à jour (corrections et nouvelles fonctions) offertes pendant 2 mois après la commande. Ensuite, la version installée reste utilisable sans limite de durée ; l'accès aux nouvelles versions suppose un nouvel achat. La garantie légale de conformité reste due.
+- Interdit : partager la clé, copier ou revendre les extensions, contourner la vérification de licence.
+
+## Remboursement
+Remboursement intégral possible dans les 14 jours suivant la commande, sans justification : écrire à dautelle.sylvain@gmail.com avec l'adresse e-mail de l'achat, ou passer par le support Link de Stripe (lien dans le reçu). Le remboursement se fait sur le moyen de paiement utilisé, et la licence concernée est désactivée.
+
+## Garanties
+Garantie légale de conformité des contenus numériques et garantie des vices cachés. En cas de problème d'installation ou d'activation : dautelle.sylvain@gmail.com.
+
+## Données personnelles (résumé)
+- Paiement : traité par Stripe et Link ; Les Créateurs 3D ne reçoit ni ne conserve les données bancaires.
+- Licence : Les Créateurs 3D reçoit l'adresse e-mail et les références de commande pour créer la licence.
+- Activation : une empreinte anonymisée de l'ordinateur, son nom et son système (Windows ou macOS) sont enregistrés pour appliquer la limite de 2 ordinateurs.
+- Droits d'accès, de rectification, d'effacement : écrire à dautelle.sylvain@gmail.com ; réclamation possible auprès de la CNIL.
