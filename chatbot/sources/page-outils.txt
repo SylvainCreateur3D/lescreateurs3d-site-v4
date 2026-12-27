@@ -1,0 +1,70 @@
+# Page « Nos outils » (lescreateurs3d.com/outils)
+
+Nos outils, de l'esquisse au client. Développés par Les Créateurs 3D.
+Modélisez plus vite dans SketchUp, puis envoyez à votre client une visite 360°, une maquette 3D et une page projet, d'un seul lien.
+Les images d'izyrender deviennent vos visites 360° et votre maquette 3D, publiées en un clic.
+
+## Dans SketchUp (outils à acheter une fois)
+
+### izystudio : Concevoir
+Fenêtres, escaliers, cuisines, dressings en quelques clics. Murs, menuiseries, escaliers, meubles, moulures et textures, directement dans SketchUp.
+99 € HT, une fois. Prix de lancement jusqu'au 31 janvier 2027, puis 149 € HT. Achat : Prochainement.
+Page détaillée : /outils/izystudio
+
+### izylandscape : Paysager
+Jardin, terrasse, plantations : tout l'extérieur. Terrains, pentes, murets et végétation, directement autour de votre maison.
+79 € HT, une fois. Achat : Prochainement.
+Page détaillée : /outils/izylandscape
+
+### izyrender : Visualiser
+Des images, des vidéos et des présentations PDF. Sans réglage. Vos rendus alimentent vos visites 360° et votre maquette 3D, et vos présentations PDF se montent automatiquement.
+Aussi inclus dans l'abonnement Pro.
+129 € HT, une fois. Prix de lancement jusqu'au 31 janvier 2027, puis 179 € HT. Achat : Prochainement.
+Page détaillée : /outils/izyrender (et son comparatif avec Enscape et D5 Render : /outils/izyrender/comparatif)
+
+## En ligne : présenter au client
+
+### izypano : Immerger
+Votre client visite l'intérieur à 360°. De pièce en pièce, sur ordinateur et téléphone. Générée depuis SketchUp.
+Démo : https://pano.izyshare.com/view/f6ddbc0ad8cc4661
+
+### izy3d : Explorer
+Il fait tourner la maquette 3D, sans rien installer. Annotations sur la 3D et réalité augmentée sur place.
+Démo : https://3d.izyshare.com/view/ecfa8d06-74e5-4564-8fec-f793e3d0fa53
+
+### izyproject : Présenter
+Tout le projet sur une seule page. Rendus, visite, 3D, plans et échanges avec le client, partagés d'un seul lien.
+
+Même projet, même vue : la différence, c'est izyrender. L'export SketchUp suffit pour publier. Avec izyrender, votre client découvre un projet réaliste, sans aucun réglage. Inclus dans l'abonnement Pro.
+
+## Les formules
+
+Les outils SketchUp s'achètent une fois. Les outils en ligne se commencent gratuitement.
+
+Conception, outils SketchUp, achat unique, à vie (prix HT) :
+- izystudio : 99 € (prix de lancement jusqu'au 31 janvier 2027, puis 149 €). Prochainement.
+- izylandscape : 79 €. Prochainement.
+- izyrender : 129 € (prix de lancement jusqu'au 31 janvier 2027, puis 179 €). Prochainement.
+- Pack des 3 (izystudio + izylandscape + izyrender) : 199 € (prix de lancement jusqu'au 31 janvier 2027, puis 299 €). Prochainement.
+Prix HT. Une clé pour 2 ordinateurs. Remboursement sous 14 jours.
+
+Communication, abonnement Pro : 99 € HT par an, ou 12,50 € HT par mois.
+- izypano, izy3d, izyproject sans limites
+- À votre marque
+- izyrender inclus : izyrender reste actif tant que l'abonnement l'est.
+- Abonnement : Prochainement.
+- Commencer gratuitement : version limitée, sans izyrender.
+
+Pack complet (le plus complet) : 238 € HT la 1re année (prix de lancement jusqu'au 31 janvier 2027, puis 318 € HT).
+- Les 3 outils SketchUp, à vie
+- 1 an de Pro inclus
+- −20 % sur le Pack des 3 et le Pro réunis
+- Ensuite, Pro au prix normal
+- Vos 3 outils SketchUp sont à vous, même si vous arrêtez l'abonnement.
+- Achat : Prochainement.
+
+## Questions fréquentes
+- Je garde mes outils SketchUp si j'arrête l'abonnement ? Oui. izystudio, izylandscape et izyrender achetés sont à vous pour toujours.
+- Faut-il un abonnement pour utiliser les outils SketchUp ? Non. Ils s'achètent une fois et fonctionnent sans abonnement.
+- izyrender est-il obligatoire pour publier une visite ? Non. L'export de base suffit. izyrender rend la visite réaliste ; il est inclus dans le Pro.
+- Mes clients doivent-ils payer ou installer quelque chose ? Non. Ils ouvrent un simple lien, sur ordinateur ou téléphone.

@@ -1,0 +1,217 @@
+Rendu réaliste, vidéo et présentation PDF dans SketchUp | izyrender
+
+Prochainement. Les achats ne sont pas encore ouverts. Cette page présente la version à venir.
+
+[image : izyrender]
+Tous les outilsImageDossier PDFFilmQuestions
+Voir les prix
+
+# Votre maquette SketchUp, réaliste en un clic
+
+izyrender reconnaît vos matières et la lumière de votre scène, puis affiche l'image à côté du modèle. Il met aussi vos scènes en page dans un dossier PDF, et en fait un film.
+
+Voir les prixVoir le dossier PDF
+
+Rendu
+Voici la vue SketchUp. Cliquez sur Rendu.
+
+[image : Le même séjour rendu par izyrender : parquet, rideaux rouges et lumière du jour]
+[image : Le séjour tel qu'il s'affiche dans SketchUp, avec ses arêtes noires]
+↔
+
+Les deux images viennent du même modèle ; seuls les tableaux au mur ont été remplacés. Ici le calcul est déjà fait ; dans SketchUp, sa durée dépend de la scène et de votre ordinateur.
+
+## Le premier rendu est déjà présentable
+
+### Les matières se règlent seules
+
+Bois, verre, métal, eau : izyrender les reconnaît à leur nom, en quatre langues. Vous corrigez seulement ce qui vous gêne.
+
+### La pelouse a de vrais brins
+
+L'herbe pousse sur vos matières de gazon. Vous choisissez la hauteur, la densité, les fleurs et le trèfle.
+
+### La retouche est immédiate
+
+Neuf curseurs agissent sur l'image sans relancer le calcul. Pour flouter l'arrière-plan, vous cliquez sur ce qui doit rester net.
+
+[image : Rendu extérieur : une allée entre deux épicéas, herbe haute au premier plan et arrière-plan flou]
+Rendu izyrender. Les plantes 3D demandent aussi izylandscape.
+
+[image : Un salon ouvert sur la salle à manger, de jour] [image : Le même salon la nuit, éclairé par le lampadaire du canapé] [image : Le même salon la nuit, éclairé par la suspension de la salle à manger]
+
+## Montrez aussi le salon à 20 heures
+
+Éclairage du salon
+Jour
+
+Lampadaire
+
+Suspension
+
+- Un clic droit sur le luminaire, et il éclaire. Toutes ses copies s'allument avec lui.
+
+- Chaque lampe a son variateur et sa teinte. Un tableau les réunit toutes, pour en régler plusieurs à la fois.
+
+- Les rideaux et les abat-jour laissent passer la lumière.
+
+## Cochez vos scènes, votre dossier PDF est mis en page
+
+Vous avez déjà vos scènes dans SketchUp. izyrender les pose sur des feuilles, trouve l'échelle de chaque plan, remplit le cartouche et numérote le tout.
+
+Composez un dossier d'essai
+
+Démonstration dessinée pour cette page, d'après la mise en page d'izyrender. Le séjour et les deux planches sortent vraiment d'izyrender.
+
+### Planche matériaux : chaque matière à sa place
+
+Cochez les matières à montrer. izyrender prend leur échantillon dans votre modèle et le relie à l'endroit où on le voit.
+
+L'échantillon peut aussi être une couleur unie ou votre propre photo. Le nom se modifie, pour indiquer une référence ou une marque.
+
+### Planche mobilier : quantités et dimensions déjà remplies
+
+Cochez les meubles. izyrender compte ceux de votre modèle, relève leurs dimensions et relie chacun à la vue.
+
+Les meubles se montrent de face, de dessus, ou avec votre propre image, et les dimensions se masquent. Avec izylandscape, la même planche présente vos végétaux par espèce.
+
+Extraits de vrais PDF créés par izyrender à partir du modèle SketchUp de ce séjour. Les noms affichés ont été saisis dans la fenêtre ; les quantités, les dimensions et les traits sont automatiques. Pour être comptés, les meubles doivent être des composants ou des groupes nommés.
+
+### izyrender s'en charge
+
+- La plus grande échelle normalisée qui tient sur la feuille
+
+- La barre d'échelle et la flèche du nord
+
+- Le cartouche, les numéros de feuille et la liste des plans
+
+- Les traits des planches matériaux et mobilier, placés sans se croiser
+
+- Avec izystudio : les repères F1, P1 sur les plans, le tableau des menuiseries et la ligne de foulée des escaliers
+
+### Vous gardez la main
+
+- Du A4 au A0, en paysage ou en portrait
+
+- Une à six vues par feuille, ou une disposition libre à la souris
+
+- Cinq styles de cartouche, avec votre logo et votre couleur
+
+- Des textes et des photos à côté de vos vues
+
+- Un QR code sur la feuille, vers la visite 360° ou la maquette 3D du projet
+
+- L'aperçu de chaque feuille avant de créer le PDF
+
+Un dossier pour présenter, pas pour coter. Les vues sont des images à l'échelle, sans cotes. Prévoyez une scène par vue, en projection parallèle pour les plans.
+
+## Deux scènes suffisent pour faire un film
+
+La caméra va d'une scène à l'autre, et vous corrigez son trajet à la souris. Les portes animées s'ouvrent à son approche. Le montage se fait dans la même fenêtre : fondus, titres, logo, musique.
+
+Site, réunion
+
+Publication carrée
+
+Reels, Shorts
+
+### Un film, trois formats
+
+Horizontal, carré ou vertical. Le plan reste entier, sur un fond flou.
+
+### Une image fixe devient un plan
+
+Zoom lent, glissé, ou rideau avant et après à partir de la photo de l'existant.
+
+### Rapide ou réaliste
+
+Le film en vue SketchUp est rapide. Le film réaliste se calcule longtemps : lancez-le le soir, le temps estimé s'affiche avant.
+
+## Achetez-le, ou prenez-le avec le Pro
+
+### izyrender, à vie
+
+129 € HT, une fois (154,80 € TTC en France)
+
+Prix de lancement jusqu'au 31 janvier 2027, puis 179 € HT.
+
+Pour travailler vos images, vos films et vos dossiers dans SketchUp, sans abonnement.
+
+- Image, vidéo et présentation PDF
+
+- 2 ordinateurs
+
+- 2 mois de mises à jour inclus
+
+- Remboursement sous 14 jours
+
+Prochainement
+
+### Pro
+
+99 € HT par an (118,80 € TTC en France)
+
+Pour publier aussi vos projets en ligne avec izypano, izy3d et izyproject.
+
+- izyrender inclus tant que l'abonnement est actif
+
+- Les trois outils en ligne, à votre marque
+
+- Ou 12,50 € HT par mois, sans engagement
+
+Prochainement
+
+Vous prenez aussi izystudio et izylandscape ? Le Pack des 3 réunit les trois outils SketchUp, à vie, pour 199 € HT au lancement, puis 299 € HT à partir du 1er février 2027.
+
+Vous hésitez avec Enscape ou D5 Render ? Formules, planches PDF, film, visite en ligne : les trois côte à côte.
+Voir le comparatif
+
+## À vérifier avant d'acheter
+
+Installation
+
+Au premier rendu, izyrender télécharge son moteur (environ 400 Mo). Prévoyez 1,5 Go libres. Pas besoin de droits administrateur.
+
+Windows et Mac
+
+Fonctionne sous Windows. La version Mac n'est pas encore confirmée.
+
+Carte graphique
+
+Une carte dédiée est conseillée, surtout pour l'aperçu en temps réel. Sans elle, le processeur prend le relais, plus lentement.
+
+Versions de SketchUp
+
+La version minimale sera précisée à l'ouverture des ventes.
+
+Internet
+
+Nécessaire pour télécharger le moteur, les ciels et les plantes 3D, et pour l'envoi en ligne.
+
+## Questions fréquentes
+
+Faut-il savoir régler un moteur de rendu ?
+
+Non. Les matières sont reconnues à leur nom et l'exposition se règle seule. Les réglages existent si vous voulez aller plus loin : ciel, soleil, lampes, reflets, relief.
+
+Combien de temps prend un rendu ?
+
+Cela dépend de la scène, de la qualité et de l'ordinateur. Vous avez quatre qualités, de Brouillon à Ultra. Sur notre ordinateur d'essai, une image 360° demande 10 à 30 secondes. Un film réaliste d'une minute y demande près de trois heures pour un salon meublé.
+
+Les planches PDF remplacent-elles un logiciel de plans ?
+
+Non. Elles servent à présenter le projet. Les vues sont des images à l'échelle, sans cotation.
+
+Faut-il posséder izystudio ou izylandscape ?
+
+Non, izyrender marche sur n'importe quel modèle SketchUp. Le tableau des menuiseries lit les fenêtres et portes d'izystudio, et les plantes 3D viennent d'izylandscape.
+
+Que se passe-t-il si j'arrête le Pro ?
+
+izyrender s'arrête avec l'abonnement. Si vous l'avez acheté à part ou dans le Pack des 3, il reste à vous.
+
+## Votre prochain rendez-vous mérite mieux qu'une vue en arêtes noires
+
+Voir les prix
+
+Les Créateurs 3D. SketchUp est une marque de Trimble Inc. izyrender est indépendant de Trimble. Tous les outils, conditions de vente, mentions légales.

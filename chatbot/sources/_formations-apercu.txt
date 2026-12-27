@@ -1,0 +1,107 @@
+# Formations des Créateurs 3D (catalogue du site : lescreateurs3d.com/#formations-catalog)
+
+### Vidéos créatives par IA : Le Guide Complet
+Domptez l'intelligence artificielle pour générer des animations immersives, des visites 3D et des histoires captivantes qui convertissent.
+Catégorie : Intelligence Artificielle · Niveau : Tous niveaux · Durée : 4h de formation vidéo · 5 modules · 24 leçons
+Prix affiché sur le site : 249 €.
+Description : Cette formation pratique vous enseigne de A à Z comment concevoir de formidables vidéos d'architecture et d'aménagement intérieur à fort impact émotionnel grâce à l'IA. Idéal pour les créateurs d'espace indépendants cherchant à attirer des clients en continu.
+Ce que vous saurez faire :
+- Se rendre hautement désirable auprès des clients potentiels avant le tout premier rendez-vous
+- Se différencier radicalement des concurrents figés sur des plans 2D en racontant une histoire vivante
+- Créer des animations complexes impossibles à tourner (effet chantier accéléré, visites intérieures sur-mesure)
+- Maîtriser un workflow pas-à-pas précis pour éviter le hasard et maximiser votre efficacité créative
+- Transformer de simples vidéos de projet en actifs d'acquisition client automatisés et permanents
+Pour qui :
+- Architectes et décorateurs d'intérieur souhaitant dynamiser leur communication
+- Créateurs d'espaces, menuisiers, agenceurs, paysagistes et cuisinistes
+- Agents immobiliers et marchands de biens voulant sublimer des projets d'exception
+Inclus :
+- Accès à la formation à vie 24h/24
+- Pack de prompts professionnels d'architecture prêts à copier-coller
+- Accès exclusif à la communauté privée d'entraide des Créateurs 3D
+- Accès aux futurs LIVES et replays consacrés aux vidéos IA
+Programme :
+- Module 1 : Principes et Phases de la création (45 min • 4 leçons) : Comment créer une vidéo créative par IA ; Bien connaitre et bien choisir les outils IA video ; La recette d'une vidéo créative impactante ; Et le marketing vous y pensez ?
+- Module 2 : Générer des Visuels Réalistes et Parfaitement Cohérents (1h00 • 5 leçons) : Pourquoi et comment créer des images de différentes manières ; Créer des images à partir de vos projets 3D ; Créer des images cohérentes sans projet 3D ; Enhancer IA et photo montage pour une qualité maximale
+- Module 3 : Création de Clips Vidéo par IA et Animation de la 3D (1h15 • 6 leçons) : Animations simples : travellings, panoramiques, zoom. ; Transitions créatives : plonger dans un plan, timelpase de chantier, apparition de meubles... ; Insertion et gestion de personnages ; Corriger les erreurs et les incohérences
+- Module 4 : Montage Express, Voix Off & Effets Sonores (1h00 • 5 leçons) : Assembler et dynamiser la séquence finale sur un logiciel de montage gratuit ; Ajouter texte, effets et ajuster la vidéo finale ; Intégrer l'habillage sonore (bruits de chantier, pas, musique immersive) ; Ajouter si nécessaire un voix off IA et des sous titres animés
+- Module 5 : Stratégie de Diffusion & Marketing Vidéo (30 min • 4 leçons) : Créez vos vidéos pour cibler directement vos prospects ; Comment utiliser les émotions dans vos vidéos ; Utiliser la vidéo en prospection directe (email et messages ciblés) ; Analyser les retours pour optimiser en continu vos futurs projets
+Questions fréquentes :
+- Quel niveau technique ou matériel faut-il pour suivre la formation ? Aucun prérequis technique ou artistique n'est demandé ! Les outils d'IA s'utilisent directement sur internet depuis n'importe quel ordinateur (PC ou Mac) via des interfaces simples.
+- Quels sont les outils d'IA présentés et sont-ils payants ? Nous présentons les standards du marché (générateurs d'images, d'animations vidéo et de voix off). Les versions de démonstration gratuites vous permettront de tester les différents outils pour vous faire la main. Cependant, pour un usage professionnel ou si vous souhaitez exploiter pleinement leurs capacités, il est vivement conseillé et préférable d'utiliser les versions payantes. De plus, rassurez-vous : les tarifs et les sommes nécessaires pour s'abonner restent très peu élevés.
+- La formation est-elle disponible immédiatement ? Oui ! Dès votre inscription, vous recevez vos identifiants d'accès e-learning par email. Vous pouvez visionner les modules et appliquer la méthode pas-à-pas à votre propre rythme.
+
+### SketchUp - La Totale
+Que vous soyez débutant complet ou utilisateur averti, cette formation est faite pour vous.  Des bases et des bonnes pratiques jusqu'à des modélisations élaborées, SketchUp n'aura plus aucun secret pour vous
+Catégorie : Modélisation · Niveau : Tous niveaux · Durée : 4h de formation vidéo · 4 modules · 37 leçons
+Prix affiché sur le site : 197 €.
+Description : Une formation ultra complète sur SketchUp PRO et ses meilleures extensions + plusieurs cas pratiques de modélisation détaillées. Objectif de la formation : vous rendre 100% autonome sur SketchUp PRO
+Ce que vous saurez faire :
+- Modéliser des ménagements intérieurs ou extérieurs
+- Simuler de futurs travaux en modifiant un espace existant
+- Faire des plans 2D et aussi 3D
+- Simuler un terrain végétalisé (paysagisme)
+- Créer un meuble en 3D sur mesure
+Pour qui :
+- Architectes et décorateurs d'intérieur souhaitant dynamiser leur communication
+- Créateurs d'espaces, menuisiers, agenceurs, paysagistes et cuisinistes
+- Agents immobiliers et marchands de biens
+Inclus :
+- Accès à la formation à vie 24h/24
+- Toutes les extensions utiles utilisées dans la formation
+- Accès exclusif à la communauté privée d'entraide des Créateurs 3D
+- Mise à jour régulière de la formation
+Programme :
+- Module 1 : La théorie (1h30min • 8 leçons) : 1.0 Présentation de la formation ; 1.1 Interface et les bases du dessin ; 1.2 Les outils ; 1.3 Unités et précision ; 1.4 Les GROUPES ; 1.5 Copier / Dupliquer ; 1.6 Les COMPOSANTS ; 1.7 Les matières ; 1.8 Les matières personnalisées
+- Module 2 : Un peu de pratique (2h20 • 9  leçons) : 2.1 Création d'un appartement ; 2.2 Les balises + Fin de la modélisation ; 2.3 Ajout de fenêtres et de portes ; 2.4 Création de la cuisine ; 2.5 Les scènes ; 2.6 Exporter d'images et de vidéos ; 2.7 Le balcon avec l'outil "suivez moi" ; 2.8 Les plans de sections ; 2.9 Création d'un terrain + Végétation
+- Module 3 : Les extensions les plus utiles (1h00 • 5 leçons) : 3.1 Solar North ; 3.2 SketchUp Diffusion (intelligence artificielle) ; 3.3 CLOTHWORKS (simuler du tissu) ; 3.4 DBS Move Rotate ; 3.5 Curic Face Knife ; 3.6 Joint Push Pull ; 3.7 - Curviloft (modéliser des formes ) ; 3.8 - 3 extensions utiles ; 3.9 - PATH COPY pour copier le long d'une courbe ; 🆕 3.10 Curic Face ARRAY ; 🆕 3.11 Arrondir les angles ; 🆕 3.12 Soap Skin & Bubble
+- Module 4 : Quelques exercices pour affiner sa pratique (30 min • 4 leçons) : 4.1 Modification de façade (photo adaptée) ; 4.2 Insertion paysagère
+Questions fréquentes :
+- Quel niveau technique ou matériel faut-il pour suivre la formation ? Aucun prérequis n'est nécessaire. Niveau débutant.
+
+Que vous ayez déjà ouvert SketchUp ou jamais, vous pouvez suivre cette formation.
+- Quelle version de SketchUp pour suivre la formation ? La formation est prévue pour la version SketchUp PRO (ou STUDIO) de 2017 à 2025.
+
+La version web n'est pas adaptée.
+- La formation est-elle disponible immédiatement ? Oui ! Dès votre inscription, vous recevez vos identifiants d'accès e-learning par email. Vous pouvez visionner les modules et appliquer la méthode pas-à-pas à votre propre rythme.
+- Puis obtenir une facture ? Oui, une facture vous sera envoyée automatiquement.
+
+### V-Ray Mastery
+Créez des rendus réalistes de prestige
+Catégorie : Rendu 3D · Niveau : Intermédiaire · Durée : 15h de formation · 2 modules · 50 leçons
+Prix affiché sur le site : 197 €.
+Description : OBJECTIF DE LA FORMATION  ?
+
+Ne plus vous perdre dans les nombreux réglages de V-Ray.
+
+Mais connaitre les paramètres essentiels !
+
+Je vous montre mes méthodes simples et efficaces pour réussir 100% de vos rendus.
+
+OUI j'ai bien dit 100% !
+
+La 3D n'est pas mystique, il y a des méthodes infaillibles et je vous les transmet le plus clairement possible au travers de nombreux chapitres vidéos progressifs.
+
+Cette formation est parfaite si vous débutez avec V-Ray ou si vous connaissez déjà le logiciel mais que vous rencontrez des difficultés à créer des images parfaites.
+
+JE veux que V-Ray devienne un vrai plaisir pour VOUS !
+Ce que vous saurez faire :
+- 🧠 Tout d'abord je vous montre les bonnes pratiques de départ à mettre en place impérativement pour chaque projet SketchUp. Sous peine d'avoir un fichier SketchUp pas pratique à utiliser et qui rame très vite.
+- 🛠️ Je vous explique ensuite le fonctionnement détaillé de chaque outil et les cas concrets d'utilisation au travers d' exemples précis
+- 🚧 Après la théorie place à la pratique, j'ai préparé plusieurs exercices qui mettent en application toutes les techniques de la première partie.
+- 📌 Et je n'oublie pas un point primodrial dans SketchUp; les extensions. Je vous présente de nombreuses extensions qui sont quasi indispensables à une utilisation pro de SketchUp.  J'ai donc selectionné les extensions les plus incontournables et très plus utiles.
+Pour qui :
+- Professionnels de l'architecture d'intérieur possédant de bonnes bases en 3D
+- Visualisateurs 3D et infographistes indépendants
+- Étudiants en design d'espace souhaitant un portfolio d'exception
+Inclus :
+- Accès à vie aux 50 leçons vidéo haute définition
+- Scène SketchUp complète pré-configurée prête à l'emploi
+- Pack de 20 textures PBR haute résolution professionnelles
+- Support personnalisé sous chaque leçon vidéo
+Programme :
+- Module 1 : Théorie de la Lumière & Studio Photo (2h • 5 leçons) : Les règles d'or de la lumière en photographie d'intérieur ; Lumière Naturelle : Dômes de lumière (HDRI) et Sun Light ; Lumière Artificielle : Spots, rubans LED et IES Profiles ; Équilibre et hiérarchie lumineuse de la scène
+- Module 2 : Matériaux Réalistes complexes (PBR) (4h • 10 leçons) : Comprendre l'éditeur de matériaux de V-Ray ; La réflexion et la rugosité (glossiness) ; Donner du relief : Maîtriser le Bump et le Displacement ; Créer un verre parfait et des métaux précieux ; Configurer des tissus doux et du parquet réaliste
+Questions fréquentes :
+- Faut-il un ordinateur ultra-puissant pour suivre ce cours ? Un ordinateur de moyenne gamme récente suffit. Nous vous apprenons justement à optimiser vos scènes pour réduire le temps de calcul au strict minimum.
+- V-Ray pour SketchUp est-il différent de V-Ray pour 3ds Max ? Le moteur et l'interface sont presque identiques. Ce cours est enregistré sur SketchUp mais la logique s'applique partout.

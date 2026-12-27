@@ -1,0 +1,309 @@
+Murs, fenêtres, escaliers et cuisines dans SketchUp | izystudio
+
+Prochainement. Les achats ne sont pas encore ouverts. Cette page présente la version à venir.
+
+[image : izystudio]
+Tous les outilsOuverturesCuisineEscalierMurs et formesTexturesQuestions
+Voir les prix
+
+# Un clic, et la fenêtre perce le mur
+
+izystudio ajoute à SketchUp des murs, des menuiseries, des escaliers et des cuisines qui restent réglables. Essayez dans cette pièce.
+
+Voir les prix
+
+Fenêtre
+
+Baie coulissante
+
+Porte
+
+Verrière
+
+Ouvrir
+
+Supprimer et reboucher
+
+Vue 3D
+
+Vue de dessus
+
+Votre navigateur ne peut pas afficher la pièce d'essai. La suite de la page reste lisible.
+
+## Une menuiserie se déplace, et le mur suit
+
+Déplacez, copiez ou supprimez avec les outils habituels de SketchUp. Le mur se perce au nouvel endroit et se rebouche à l'ancien.
+
+### Fenêtres et baies
+
+Battantes ou coulissantes jusqu'à 6 vantaux, ou à guillotine. En PVC, aluminium, bois ou mixte, avec volets roulants ou battants.
+
+### Portes et verrières
+
+Portes d'entrée, portes intérieures battantes ou coulissantes, doubles portes. La verrière d'atelier se compose module par module.
+
+### Fenêtres de toit et lucarnes
+
+Chien assis, jacobine ou capucine : le toit est percé et la lucarne construite. Si elle dépasse du pan, une commande l'adapte.
+
+## Changez une finition, toute la cuisine suit
+
+Façades, poignées et matières se règlent dans une fenêtre, puis s'appliquent à un caisson, à la ligne ou à toute la cuisine.
+
+### Une ligne se compose au clic
+
+Ajoutez un meuble à gauche ou à droite, comblez un trou, partez en angle. Le plan de travail se refait, découpes comprises.
+
+### L'évier déplacé, le trou suit
+
+Déplacez l'évier ou la plaque à la main : l'ancienne découpe se referme. Vous pouvez aussi importer le modèle SketchUp du fabricant.
+
+### L'intérieur se dessine
+
+Étagères, tiroirs, penderie, four : vous les glissez sur le dessin du meuble. Une galerie de meubles bas, hauts, colonnes, angles et îlots vous évite de partir de zéro.
+
+## Donnez la place disponible, l'escalier s'y range
+
+izystudio essaie chaque forme d'escalier dans l'emprise et classe celles qui tiennent. Ici, il faut monter 2,70 m.
+
+### Ce qui tient dans l'emprise
+
+Formes, mesures et classement calculés par izystudio. Le niveau de confort est une aide, pas un contrôle réglementaire.
+
+[image : Planche cotée d'un escalier quart tournant : vue en plan, deux élévations et une vue axonométrique]
+
+### Les plans cotés sortent en PDF
+
+Deux planches A3 à l'échelle : plan, élévations, vue en volume, puis coupe développée, vérifications et liste des marches. Celle-ci est la première, telle que l'outil la produit.
+
+## Du plan importé au comble, en trois gestes
+
+Vous partez des lignes de votre plan. Les murs montent autour de chaque pièce, le sol se pose, et la pente du toit coupe le tout.
+
+Plan
+
+Murs
+
+Sols
+
+Comble
+
+Hauteur2,50 m
+
+Pente40°
+
+La sous-pente se trace aussi en cliquant un toit déjà dessiné. Les murs reçoivent ensuite vos fenêtres et vos portes.
+
+### Dix-huit moulures, chacune à sa place
+
+Choisissez un profil. Une fois posée, la moulure suit son chemin, même si vous le retouchez. Vous pouvez aussi enregistrer vos propres profils.
+
+1 panneau
+
+2
+
+3
+
+4
+
+### Des formes longues à faire dans SketchUp
+
+Un outil par geste. Bougez le curseur : la forme change sans être redessinée.
+
+Rayon8 cm
+
+### Pousser une surface courbe
+
+Pousser/tirer s'arrête aux faces planes. izystudio épaissit aussi un mur cintré ou une coque, à épaisseur constante.
+
+### Une image devient une silhouette
+
+Le PNG d'un arbre ou d'un personnage est découpé à sa forme, avec de vrais trous et une ombre juste.
+
+### Des arêtes deviennent un treillis
+
+Barres rondes ou carrées, nœuds aux jonctions : une pergola ou une verrière part de quelques lignes.
+
+### Les mêmes gestes, dans SketchUp
+
+Six captures faites dans SketchUp 2027, avec les outils d'izystudio.
+
+[image : Trois pièces entourées de murs, avec leur parquet]
+Murs et sols. Trois pièces, montées sur les lignes du plan.
+
+[image : Coupe d'un comble : murs taillés sous la pente et plafond rampant]
+Comble. Les murs sont coupés à 40°, le plafond rampant est posé.
+
+[image : Angle de pièce avec corniche, cimaise, panneaux et plinthe]
+Boiseries. Corniche, cimaise, panneaux et plinthe se rejoignent dans l'angle.
+
+[image : Comptoir à tasseaux de chêne plié en arc]
+Comptoir plié. Dessiné droit, tasseaux compris, puis courbé à 80°.
+
+[image : Un bloc à arêtes vives et le même bloc aux arêtes arrondies]
+Arêtes arrondies. Le même bloc, avant et après un rayon de 8 cm.
+
+[image : Trois profils, la forme qui les relie, puis la même forme vrillée]
+Profils reliés. Trois contours deviennent un volume, droit ou vrillé de 60°.
+
+## La texture suit la forme, même dans un virage
+
+Dans SketchUp, une matière peinte sur une forme courbe se coupe ou se décale. izystudio la fait suivre. Comparez.
+
+Régler la texture
+
+Rotation0°
+
+Décalage0 cm
+
+Taille100 %
+
+Peinture SketchUp
+
+Avec izystudio
+
+### À la taille réelle
+
+Donnez la taille d'une répétition en centimètres. Une brique de 22 cm mesure 22 cm sur tous vos murs.
+
+### Réglé une fois, recopié partout
+
+Copiez le placage d'un coussin sur tous les autres. Collé « lié », un réglage les change tous ensemble.
+
+### Remplacer une matière en deux clics
+
+Pipette sur l'ancienne, pot de peinture sur l'objet. Vous choisissez : cet objet, ses copies ou tout le projet.
+
+Démonstrations dessinées pour cette page, avec les mêmes règles de placage que l'outil.
+
+### Avant et après, dans SketchUp
+
+Même forme, même matière, même point de vue. Seul le placage change. Captures faites dans SketchUp 2027.
+
+[image : Allée en virage : les pavés restent droits et sont coupés par les bords]
+Allée, peinture SketchUp. Les bords coupent les pavés.
+
+[image : La même allée : les pavés suivent le virage]
+Allée, avec izystudio. Les pavés suivent le virage.
+
+[image : Mur cintré : les briques sont coupées à chaque facette]
+Mur cintré, peinture SketchUp. Les briques se coupent à chaque facette.
+
+[image : Le même mur : les briques ont toutes la même largeur]
+Mur cintré, avec izystudio. Les briques gardent leur largeur.
+
+[image : Meuble arrondi : les lames changent de largeur dans l'angle]
+Meuble arrondi, peinture SketchUp. Les lames se resserrent dans l'arrondi.
+
+[image : Le même meuble : les lames restent régulières dans l'angle]
+Meuble arrondi, avec izystudio. Les lames restent régulières.
+
+## Placez, animez, puis visitez à pied
+
+### Visitez à hauteur d'yeux
+
+Vous marchez dans la maquette. Les portes s'ouvrent à votre approche, un clic ouvre un tiroir ou un placard.
+
+### Posez les objets sans viser
+
+L'objet glissé se pose sur la table ou épouse la pente. Un clic sur un arc le tourne de 90°.
+
+### Chaque scène garde ses positions
+
+Portes ouvertes, meubles déplacés : la scène s'en souvient, et l'objet se déplace d'une scène à l'autre.
+
+## Un achat, pas d'abonnement
+
+### izystudio, à vie
+
+99 € HT, une fois (118,80 € TTC en France)
+
+Prix de lancement jusqu'au 31 janvier 2027, puis 149 € HT.
+
+Pour dessiner et modifier la maison, du mur à la poignée de placard.
+
+- Murs, menuiseries, escaliers, meubles et cuisines
+
+- Moulures, déformations, textures et visite
+
+- 2 ordinateurs
+
+- 2 mois de mises à jour inclus
+
+- Remboursement sous 14 jours
+
+Prochainement
+
+### Pack des 3, à vie
+
+199 € HT (238,80 € TTC en France)
+
+Prix de lancement jusqu'au 31 janvier 2027, puis 299 € HT.
+
+Pour dessiner aussi le jardin et montrer le projet en images.
+
+- izystudio
+
+- izylandscape : terrain, ouvrages extérieurs et plantations
+
+- izyrender : images réalistes, films et dossiers PDF avec le tableau de vos menuiseries
+
+Prochainement
+
+## À vérifier avant d'acheter
+
+Vos murs actuels
+
+Les ouvertures se posent dans un mur en groupe ou en composant, et aussi dans un mur d'une seule face. Un mur mis à l'échelle est refusé.
+
+Escalier et trémie
+
+La trémie est calculée et dessinée sur les plans. Vous percez le plancher vous-même.
+
+Électroménager
+
+Des volumes aux cotes courantes avec une image de façade. L'évier et la plaque acceptent le modèle du fabricant.
+
+Langues
+
+Français, anglais, espagnol et portugais. La visite à hauteur d'yeux est en français et en anglais.
+
+Versions de SketchUp
+
+La version minimale sera précisée à l'ouverture des ventes. L'aperçu en direct d'une surface entre profils demande SketchUp 2023 ou plus récent.
+
+Windows et Mac
+
+Fonctionne sous Windows. La version Mac n'est pas encore confirmée.
+
+## Questions fréquentes
+
+Puis-je modifier une fenêtre ou un meuble après l'avoir posé ?
+
+Oui. Sélectionnez-le et cliquez sur « Modifier » : vous retrouvez tous ses réglages. Pour une fenêtre, vous pouvez aussi tirer directement ses bords.
+
+Et si la même fenêtre est posée dix fois ?
+
+Vous pouvez modifier celle-ci seulement, ou toutes celles qui ont les mêmes réglages. Un seul Ctrl+Z annule l'ensemble.
+
+Puis-je utiliser mes propres poignées et mes propres matières ?
+
+Oui. Une poignée peut venir d'un fichier SketchUp ou d'un composant de votre modèle. La pipette reprend n'importe quelle matière déjà présente.
+
+izystudio donne-t-il une liste de débit pour la cuisine ?
+
+Non. Les panneaux identiques partagent un même composant, donc le rapport de SketchUp peut les compter. Pour les escaliers, la planche PDF liste les marches et les limons.
+
+Que voit-on en vue de dessus ?
+
+En projection parallèle, les portes et les fenêtres deviennent des symboles de plan. Ils disparaissent dès que vous penchez la vue.
+
+Faut-il posséder izylandscape ou izyrender ?
+
+Non, izystudio marche seul. Avec izyrender, vos menuiseries remplissent un tableau dans le dossier PDF. Avec izylandscape, les portails s'ouvrent aussi pendant la visite.
+
+## Ne redessinez plus une fenêtre parce que le client l'a déplacée
+
+Voir les prix
+
+Les Créateurs 3D. SketchUp est une marque de Trimble Inc. izystudio est indépendant de Trimble. Tous les outils, conditions de vente, mentions légales.

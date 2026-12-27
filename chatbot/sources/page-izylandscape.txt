@@ -1,0 +1,213 @@
+Terrain, jardin et plantations dans SketchUp | izylandscape
+
+Prochainement. Les achats ne sont pas encore ouverts. Cette page présente la version à venir.
+
+[image : izylandscape]
+Tous les outilsTerrainPlantesOuvragesRenduQuestions
+Voir les prix
+
+# D'une face plate à un vrai jardin, dans SketchUp
+
+Avec izylandscape, vous modelez le terrain à la brosse, vous peignez le sol et vous plantez. Essayez sur ce morceau de jardin.
+
+Voir les prix
+
+Sculpter
+
+Peindre
+
+Planter
+
+Vue 3D
+
+Vue de dessus
+
+Votre navigateur ne peut pas afficher le terrain d'essai. La suite de la page reste lisible.
+
+Repartir d'une face plate
+
+## Vous plantez, le plan de plantation suit
+
+Chaque plante a son symbole, à la largeur du feuillage. Passez en vue de dessus, en projection parallèle : les symboles apparaissent. Penchez la vue, ils se cachent.
+
+Réaliste
+
+Graphique
+
+### Un catalogue de 46 espèces
+
+133 végétaux à taille réelle : arbres, arbustes, vivaces, graminées et plantes d'intérieur. Vous cherchez par nom courant ou latin, et vous téléchargez ce qu'il vous faut.
+
+### Des massifs mélangés
+
+Vous mélangez les espèces et réglez la part de chacune, la densité et l'écart. « Autre tirage » refait le mélange tant qu'il ne vous plaît pas.
+
+### Vos propres plantes
+
+Déposez vos images détourées dans le dossier « Mes plantes ». Un fichier nommé « Olivier 250 » donne un arbre de 2,50 m.
+
+## Murets, escaliers, piscine : le terrain s'adapte
+
+Vous tracez l'ouvrage, izylandscape découpe et raccorde le sol. Un panneau garde la liste de tout ce que vous avez posé, pour le retrouver et le modifier.
+
+### Sur ce terrain
+
+###
+
+Longueur de l'escalier
+
+Reprendre un giron de 28 cm
+
+Coupe dessinée pour cette page. Le contrôle de confort suit la règle de l'outil : 2 hauteurs et 1 giron entre 58 et 66 cm.
+
+## Le sol se peint au pinceau, et les matières se fondent
+
+### Herbe, terre, sable
+
+Six textures sont fournies. N'importe quelle matière de votre modèle convient aussi.
+
+### Les murs et les toitures aussi
+
+Une mousse au pied d'un mur, une toiture végétalisée : la matière d'origine reste dessous, la gomme la fait revenir.
+
+### Dix sortes d'allées
+
+Gravier, pavés, dalles, platelage, pas japonais, sentier tondu ou en copeaux, avec bordure en acier corten, en pavés ou en bois.
+
+## Avec izyrender, votre jardin devient une photo
+
+Vous ne replantez rien. izyrender reprend ce que vous avez posé avec izylandscape et en fait une image réaliste, sans quitter SketchUp.
+
+[image : Rendu izyrender : une allée entre deux épicéas, herbe haute et arrière-plan flou]
+Plantes 3D et herbe haute, au rendu.
+
+[image : Rendu izyrender : pelouse en brins avec fleurs et trèfle, vue au ras du sol]
+La pelouse vue de près, avec fleurs et trèfle.
+
+### Vos végétaux, présentés espèce par espèce
+
+izyrender prépare aussi le dossier PDF de votre client. Il compte les plantes du jardin et relie chaque espèce à sa place dans l'image.
+
+[image : Planche PDF : l'image du jardin, reliée par des traits à la photo de cinq espèces. Sapin × 2, rosier × 26, rudbeckia × 4, avoine bleue × 60, rhododendron × 18.]
+
+- Sapin × 2
+
+- Rosier × 26
+
+- Rudbeckia × 4
+
+- Avoine bleue × 60
+
+- Rhododendron × 18
+
+Extrait d'une vraie planche créée avec izyrender.
+
+Photo, nom et quantité
+
+Vous cochez les espèces à montrer, izyrender compte les plantes visibles. La hauteur s'ajoute si vous le souhaitez.
+
+Le nom que vous voulez
+
+Modifiez-le pour ajouter le nom latin ou la taille du pot.
+
+De face ou de dessus
+
+Vues de dessus, vos plantes reprennent leur symbole de plan.
+
+izylandscape seulAvec izyrender en plus
+
+Vos plantesDes images détourées, à taille réelleDe vraies plantes 3D, à la même place
+
+L'herbe peinteUne texture, fondue avec les autres solsDe vrais brins : hauteur, densité, fleurs et trèfle au choix
+
+La lumièreLe soleil et les ombres de SketchUpUn ciel réaliste, et vos lampes allumées le soir
+
+Le plan de plantationLes symboles en vue de dessusUne planche PDF : photo, nom et quantité de chaque espèce
+
+Pour votre clientLa vue SketchUpUne image, un film ou une vue à 360°
+
+Les plantes 3D se téléchargent toutes seules au premier rendu. Vos propres images, dans « Mes plantes », restent des images. izyrender s'achète à part, ou avec izylandscape dans le Pack des 3.
+
+## Un achat, pas d'abonnement
+
+### izylandscape, à vie
+
+79 € HT, une fois (94,80 € TTC en France)
+
+Pour le terrain, les ouvrages extérieurs et les plantations de vos projets.
+
+- Tous les outils de cette page et le catalogue de végétaux
+
+- 2 ordinateurs
+
+- 2 mois de mises à jour inclus
+
+- Remboursement sous 14 jours
+
+Prochainement
+
+### Pack des 3, à vie
+
+199 € HT (238,80 € TTC en France)
+
+Prix de lancement jusqu'au 31 janvier 2027, puis 299 € HT.
+
+Pour dessiner aussi la maison et montrer le projet en images.
+
+- izylandscape
+
+- izystudio : murs, menuiseries, escaliers et meubles
+
+- izyrender : plantes et herbe en 3D, images réalistes, films et dossiers PDF avec vos végétaux
+
+Prochainement
+
+## À vérifier avant d'acheter
+
+Surface de départ
+
+Une face ou un groupe, avec un contour fermé. Si la surface a déjà un relief, izylandscape peut le reprendre.
+
+Grands terrains
+
+La finesse du maillage est proposée selon la surface. L'outil vous prévient au-delà de 40 000 points et s'arrête à 120 000.
+
+Internet
+
+Nécessaire pour télécharger les plantes. Celles que vous avez téléchargées restent sur votre ordinateur.
+
+Versions de SketchUp
+
+La version minimale sera précisée à l'ouverture des ventes.
+
+Windows et Mac
+
+Fonctionne sous Windows. La version Mac n'est pas encore confirmée.
+
+## Questions fréquentes
+
+Les plantes sont-elles en 3D ?
+
+Dans SketchUp, ce sont des images détourées à taille réelle, tournées vers vous : le modèle reste léger. Si vous avez aussi izyrender, elles deviennent de vraies plantes 3D dans le rendu.
+
+Que se passe-t-il si je déplace la piscine ou la maison ?
+
+Le terrain se referme à l'ancien emplacement et s'ouvre au nouveau, avec sa plage à niveau et son raccord en pente douce.
+
+Puis-je modifier un muret ou une allée après coup ?
+
+Oui. Le panneau liste chaque ouvrage avec un bouton « Modifier ». Vous reprenez le tracé, la hauteur ou le type, et l'ouvrage se reconstruit.
+
+L'outil vérifie-t-il l'accessibilité ?
+
+Il peut signaler une pente de plus de 5 % ou un passage de moins de 1,20 m. Ce sont des repères pour vous aider, pas un contrôle réglementaire.
+
+Faut-il posséder izystudio ou izyrender ?
+
+Non, izylandscape marche seul, sur n'importe quel modèle SketchUp.
+
+## Ne posez plus vos maisons sur une plaque verte
+
+Voir les prix
+
+Les Créateurs 3D. SketchUp est une marque de Trimble Inc. izylandscape est indépendant de Trimble. Tous les outils, conditions de vente, mentions légales.
