@@ -2,17 +2,15 @@
 // puis mises en texte pour la base de connaissances de l'assistant.
 // Le texte est construit toujours dans le même ordre : tant que les formations ne changent pas,
 // il reste identique octet pour octet, ce qui permet la mise en cache côté Claude.
-import fs from "fs";
-import path from "path";
 import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
 import { getFirestore, collection, getDocs } from "firebase/firestore";
+import { FIREBASE_WEB_CONFIG } from "./knowledge.generated.js";
 
 const CACHE_MS = 10 * 60 * 1000;
 let cache: { text: string; at: number } | null = null;
 
 function getDb() {
-  const configPath = path.join(process.cwd(), "firebase-applet-config.json");
-  const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));
+  const config = FIREBASE_WEB_CONFIG;
   const name = "chatbot-app";
   const app: FirebaseApp = getApps().some((a) => a.name === name) ? getApp(name) : initializeApp(config, name);
   return getFirestore(app, config.firestoreDatabaseId);

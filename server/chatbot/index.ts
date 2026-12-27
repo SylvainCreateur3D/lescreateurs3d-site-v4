@@ -8,8 +8,8 @@
 //   CHATBOT_DAILY_LIMIT      questions par jour pour tout le site, par instance du serveur (défaut 400)
 import type { Request, Response } from "express";
 import Anthropic from "@anthropic-ai/sdk";
-import { STATIC_KNOWLEDGE } from "./knowledge.generated";
-import { getCoursesKnowledge } from "./courses";
+import { STATIC_KNOWLEDGE } from "./knowledge.generated.js";
+import { getCoursesKnowledge } from "./courses.js";
 
 const MODEL = "claude-opus-5-6";
 const MAX_MESSAGES = 20; // historique gardé (questions + réponses)

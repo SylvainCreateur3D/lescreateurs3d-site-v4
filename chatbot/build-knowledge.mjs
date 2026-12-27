@@ -16,10 +16,14 @@ const files = fs
 const text = files
   .map((f) => fs.readFileSync(path.join(dir, f), "utf-8").replace(/\r\n/g, "\n").trim())
   .join("\n\n---\n\n");
+const firebaseConfig = JSON.parse(fs.readFileSync(path.join(here, "..", "firebase-applet-config.json"), "utf-8"));
 const out = path.join(here, "..", "server", "chatbot", "knowledge.generated.ts");
 fs.writeFileSync(
   out,
   "// Fichier généré par chatbot/build-knowledge.mjs à partir de chatbot/sources/*.txt : ne pas modifier à la main.\n" +
-    `export const STATIC_KNOWLEDGE = ${JSON.stringify(text)};\n`,
+    `export const STATIC_KNOWLEDGE = ${JSON.stringify(text)};\n` +
+    // Configuration web publique de Firebase (déjà livrée au navigateur par src/lib/firebase.ts), recopiée ici
+    // pour que la fonction Vercel n'ait pas besoin de lire firebase-applet-config.json sur le disque.
+    `export const FIREBASE_WEB_CONFIG = ${JSON.stringify(firebaseConfig)};\n`,
 );
 console.log(`${files.length} textes, ${text.length} caractères -> ${path.relative(process.cwd(), out)}`);
