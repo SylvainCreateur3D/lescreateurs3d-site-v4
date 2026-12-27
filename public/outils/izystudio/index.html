@@ -222,6 +222,18 @@ footer{padding-block:28px;font-size:.875rem}
 .autres img{height:28px;width:auto;display:block;margin-bottom:12px}
 .autres .tous{margin:20px 0 0;font-weight:700}
 </style>
+<style>
+.essai{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:28px 0 0;font-weight:600;line-height:1.35;color:inherit}
+.essai b,.essais b{display:inline-flex;align-items:center;gap:5px;background:#ffd84d;color:#0f172a;font-weight:800;font-size:.9rem;line-height:1.2;border-radius:6px;padding:5px 10px 5px 6px;white-space:nowrap}
+.essai svg,.essais svg{width:19px;height:19px;flex:none}
+.essai+*{margin-top:14px!important}
+.essais{margin:0;font-weight:600}.essais b{font-size:.8rem;padding:3px 8px 3px 5px;vertical-align:.08em}.essais svg{width:16px;height:16px}
+div.tool{position:relative}
+.geste{position:absolute;left:0;top:0;z-index:5;width:46px;height:46px;margin:-6px 0 0 -19px;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 3px 5px rgba(15,23,42,.35))}
+.geste.vu{opacity:1}.geste svg{width:100%;height:100%;display:block;transform-origin:40% 15%;transition:transform .16s}.geste.appui svg{transform:scale(.82)}
+.geste::before{content:"";position:absolute;left:19px;top:6px;width:36px;height:36px;margin:-18px;border-radius:50%;background:rgba(255,216,77,.75);transform:scale(0);transition:transform .2s}.geste.appui::before{transform:scale(1)}
+@media print{.essai,.essais,.geste{display:none}}
+</style>
 </head>
 <body>
 <aside class="preview" aria-label="Ouverture des ventes"><div class="wrap"><strong>Prochainement.</strong> Les achats ne sont pas encore ouverts. Cette page présente la version à venir.</div></aside>
@@ -239,10 +251,12 @@ footer{padding-block:28px;font-size:.875rem}
   <div class="pitch">
     <h1>Un clic, et la fenêtre perce le mur</h1>
     <div>
-      <p class="lead">izystudio ajoute à SketchUp des murs, des menuiseries, des escaliers et des cuisines qui restent réglables. Essayez dans cette pièce.</p>
+      <p class="lead">izystudio ajoute à SketchUp des murs, des menuiseries, des escaliers et des cuisines qui restent réglables.</p>
+      <p class="essais">Cette page s'essaie : 7 maquettes à manipuler, signalées par <b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b></p>
       <div class="acts"><a class="btn" href="#prix">Voir les prix</a></div>
     </div>
   </div>
+  <p class="essai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b> <span>Faites glisser la fenêtre, ou cliquez sur le mur de droite pour en ajouter une.</span></p>
   <div class="kit">
     <div class="seg" id="types" role="group" aria-label="Ouverture à poser"><button type="button" data-t="fen" aria-pressed="true">Fenêtre</button><button type="button" data-t="baie" aria-pressed="false">Baie coulissante</button><button type="button" data-t="porte" aria-pressed="false">Porte</button><button type="button" data-t="ver" aria-pressed="false">Verrière</button></div>
     <button class="tool" id="swing" type="button">Ouvrir</button>
@@ -273,6 +287,7 @@ footer{padding-block:28px;font-size:.875rem}
     <h2 id="t-cui">Changez une finition, toute la cuisine suit</h2>
     <p class="lead">Façades, poignées et matières se règlent dans une fenêtre, puis s'appliquent à un caisson, à la ligne ou à toute la cuisine.</p>
   </div>
+  <p class="essai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b> <span>Choisissez une finition, la cuisine change.</span></p>
   <div class="cook">
     <div id="looks" role="group" aria-label="Finition de la cuisine"></div>
     <figure><img id="cook" src="/outils/izystudio/images/cuisine-gorge.webp" alt="" width="1440" height="800"><figcaption class="note" id="cooked" role="status"></figcaption></figure>
@@ -289,6 +304,7 @@ footer{padding-block:28px;font-size:.875rem}
     <h2 id="t-esc">Donnez la place disponible, l'escalier s'y range</h2>
     <p class="lead">izystudio essaie chaque forme d'escalier dans l'emprise et classe celles qui tiennent. Ici, il faut monter 2,70 m.</p>
   </div>
+  <p class="essai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b> <span>Choisissez la place disponible, puis faites tourner l'escalier.</span></p>
   <div class="kit"><div class="seg" id="spots" role="group" aria-label="Emprise au sol"></div></div>
   <div class="fit">
     <div><h3 id="t-prop">Ce qui tient dans l'emprise</h3><div id="props" role="group" aria-labelledby="t-prop"></div></div>
@@ -304,6 +320,7 @@ footer{padding-block:28px;font-size:.875rem}
     <h2 id="t-for">Du plan importé au comble, en trois gestes</h2>
     <p class="lead">Vous partez des lignes de votre plan. Les murs montent autour de chaque pièce, le sol se pose, et la pente du toit coupe le tout.</p>
   </div>
+  <p class="essai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b> <span>Passez du plan au comble, étape par étape.</span></p>
   <div class="kit">
     <div class="seg" id="steps" role="group" aria-label="Étape de construction"><button type="button" aria-pressed="true">Plan</button><button type="button" aria-pressed="false">Murs</button><button type="button" aria-pressed="false">Sols</button><button type="button" aria-pressed="false">Comble</button></div>
     <label class="slide" id="hbox" hidden><span>Hauteur</span><input type="range" id="hig" min="220" max="320" step="5" value="250"><output id="higo" for="hig">2,50 m</output></label>
@@ -314,6 +331,7 @@ footer{padding-block:28px;font-size:.875rem}
   <p class="note">La sous-pente se trace aussi en cliquant un toit déjà dessiné. Les murs reçoivent ensuite vos fenêtres et vos portes.</p>
 
   <div class="sub"><h3>Dix-huit moulures, chacune à sa place</h3><p>Choisissez un profil. Une fois posée, la moulure suit son chemin, même si vous le retouchez. Vous pouvez aussi enregistrer vos propres profils.</p></div>
+  <p class="essai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b> <span>Choisissez une moulure, elle se pose dans l'angle.</span></p>
   <div class="duo">
     <div id="mould"></div>
     <div><canvas class="show" id="corner" role="img" aria-label="Moulure choisie, posée dans un angle de pièce"></canvas>
@@ -321,6 +339,7 @@ footer{padding-block:28px;font-size:.875rem}
   </div>
 
   <div class="sub"><h3>Des formes longues à faire dans SketchUp</h3><p>Un outil par geste. Bougez le curseur : la forme change sans être redessinée.</p></div>
+  <p class="essai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b> <span>Choisissez une forme, puis bougez le curseur.</span></p>
   <div class="duo">
     <div><div class="pick" id="jobs" role="group" aria-label="Forme à essayer"></div>
       <label class="slide wide"><span id="svall">Rayon</span><input type="range" id="sval" min="0" max="20" value="8"><output id="svalo" for="sval">8 cm</output></label></div>
@@ -348,6 +367,7 @@ footer{padding-block:28px;font-size:.875rem}
     <h2 id="t-tex">La texture suit la forme, même dans un virage</h2>
     <p class="lead">Dans SketchUp, une matière peinte sur une forme courbe se coupe ou se décale. izystudio la fait suivre. Comparez.</p>
   </div>
+  <p class="essai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b> <span>Comparez avec et sans izystudio, sur chaque forme.</span></p>
   <div class="duo">
     <div><div class="pick" id="cases" role="group" aria-label="Forme à texturer"></div>
       <div class="set"><p>Régler la texture</p>
@@ -438,6 +458,19 @@ footer{padding-block:28px;font-size:.875rem}
 
 <script src="/outils/izystudio/escaliers.js"></script>
 <script>
+/* Démonstration de la première maquette */
+function demontrer(boite,pret,jouer,ranger){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;
+ const main=document.createElement('div');main.className='geste';main.setAttribute('aria-hidden','true');main.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>';boite.append(main);
+ let fini=false;const EV=['pointerdown','keydown','touchstart'];
+ const fin=()=>{if(fini)return;fini=true;io.disconnect();EV.forEach(n=>removeEventListener(n,fin,true));main.classList.remove('vu','appui');setTimeout(()=>main.remove(),400);ranger&&ranger();};
+ const g={pose:(x,y)=>{main.style.transform=`translate(${x}px,${y}px)`;},appui:v=>main.classList.toggle('appui',v),voir:v=>main.classList.toggle('vu',v),
+  temps:(ms,f)=>new Promise(ok=>{const t0=performance.now();(function pas(t){if(fini)return;const p=Math.min(1,Math.max(0,(t-t0)/ms));f&&f(p<.5?2*p*p:1-(2-2*p)**2/2);p<1?requestAnimationFrame(pas):ok();})(t0);})};
+ let vu=false,lance=false;const essai=()=>{if(fini||lance||!vu)return;if(!pret()){setTimeout(essai,300);return;}lance=true;g.temps(700).then(()=>jouer(g)).then(fin);};
+ const io=new IntersectionObserver(l=>{vu=l[l.length-1].isIntersecting;essai();},{threshold:.5});io.observe(boite);
+ EV.forEach(n=>addEventListener(n,fin,true));
+}
+
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],SRC=n=>(window.LOCAL||{})[n]||n;
 const press=(g,b)=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -566,7 +599,11 @@ if(!sc){cv.hidden=true;$('#off').hidden=false;}else{
   else if(e.key==='Delete'||e.key==='Backspace'){wipe();e.preventDefault();}
   else if(sel&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const s=snap(sel.s+(e.key==='ArrowLeft'?-.05:.05)*(sel.w?-1:1));if(free(sel,sel.w,s)){sel.s=s;change();}e.preventDefault();}});
  cv.addEventListener('focus',()=>{if(cv.matches(':focus-visible'))$('#hint').textContent='Entrée pose une ouverture, les flèches la déplacent, Suppr rebouche le mur.';});
- new ResizeObserver(ask).observe(cv);tell();ask();}
+ new ResizeObserver(ask).observe(cv);tell();ask();
+ const f=items[0],s0=f.s;demontrer(stage,()=>!plan&&cv.clientWidth>0,async g=>{
+  const suivre=()=>{const[x,y]=sc.proj(at(f.w,f.s+f.b/2,0,f.z+f.h/2));g.pose(x,y);},va=(a,b)=>p=>{f.s=a+(b-a)*p;dirty=true;ask();suivre();};
+  suivre();g.voir(true);await g.temps(600);g.appui(true);sel=f;ask();await g.temps(350);await g.temps(1300,va(s0,1.4));await g.temps(350);await g.temps(1100,va(1.4,s0));g.appui(false);await g.temps(450);
+ },()=>{f.s=snap(f.s);sel=null;change();});}
 /* Vue de dessus, avec les symboles de l'outil */
 function drawPlan(){const[A,B]=LEN,o=[],P=(w,s,n)=>at(w,s,n,0).slice(0,2),pt=a=>a.map(p=>p.map(v=>v.toFixed(3)).join()).join(' '),part=(w,a,b,c,d,f='#fff')=>o.push(`<polygon points="${pt([P(w,a,c),P(w,b,c),P(w,b,d),P(w,a,d)])}" fill="${f}"/>`),ln=(w,a,b,c,d,x='')=>o.push(`<polyline points="${pt([P(w,a,b),P(w,c,d)])}" ${x}/>`);
  o.push(`<path d="M${-T} ${-T}H${A}V0H0V${B}H${-T}Z" fill="#14161b"/>`);
