@@ -8,3 +8,4 @@ coverage/
 !.env.example
 # Aperçus locaux, non utilisés par le serveur
 chatbot/sources/_*
+chatbot/essais/
