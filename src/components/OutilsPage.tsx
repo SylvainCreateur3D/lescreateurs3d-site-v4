@@ -90,7 +90,7 @@ const ONLINE_TOOLS: Tool[] = [
     pitch: "Votre client visite l'intérieur à 360°.",
     detail: 'De pièce en pièce, sur ordinateur et téléphone. Générée depuis SketchUp.',
     cta: { label: 'Voir izypano', href: 'https://www.izypano.com' },
-    more: '/#logiciels',
+    more: '/#logiciels-izypano',
     demo: { label: 'Essayer la démo', href: '#demos' },
   },
   {
@@ -102,7 +102,7 @@ const ONLINE_TOOLS: Tool[] = [
     pitch: 'Il fait tourner la maquette 3D, sans rien installer.',
     detail: 'Annotations sur la 3D et réalité augmentée sur place.',
     cta: { label: 'Voir izy3d', href: 'https://3d.izyshare.com' },
-    more: '/#logiciels',
+    more: '/#logiciels-izy3d',
     demo: { label: 'Essayer la démo', href: '#demos' },
   },
   {
@@ -114,7 +114,7 @@ const ONLINE_TOOLS: Tool[] = [
     pitch: 'Tout le projet sur une seule page.',
     detail: "Rendus, visite, 3D, plans et échanges avec le client, partagés d'un seul lien.",
     cta: { label: 'Voir izyproject', href: 'https://project.izyshare.com/' },
-    more: '/#logiciels',
+    more: '/#logiciels-izyproject',
   },
 ];
 

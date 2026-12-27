@@ -171,15 +171,54 @@ footer{padding-block:28px;font-size:.875rem}
 .versus{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}.versus p{max-width:60ch}
 @media(max-width:720px){.versus .btn{width:100%}.when{gap:6px}.when span{padding:10px;font-size:.95rem}}
 </style>
+<style>
+.outils{position:sticky;top:0;z-index:19;background:#fff;border-bottom:1px solid #dbe2ea}
+.outils .rang{max-width:var(--wrap,1120px);margin:0 auto;padding-inline:24px;display:flex;align-items:center;justify-content:space-between;gap:0 24px;font-size:.9375rem;line-height:1.2;white-space:nowrap}
+.outils a{color:#334155;font-weight:600;text-decoration:none}
+.outils .retour{display:inline-flex;align-items:center;gap:9px;min-height:38px;margin-block:8px;padding:0 16px 0 12px;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;font-weight:700}
+.outils .retour:hover{background:#f1f5f9;border-color:#94a3b8}
+.outils .retour svg{width:18px;height:18px;flex:none}
+.outils .choix-outil{display:flex;align-self:stretch;gap:4px}
+.outils .choix-outil a{display:flex;align-items:center;min-height:46px;padding:3px 14px 0;border-bottom:3px solid transparent}
+.outils .choix-outil a:hover{color:#0f172a;border-color:#cbd5e1}
+.outils .choix-outil a[aria-current]{color:#0f172a;font-weight:800;border-color:var(--c)}
+.outils a:focus-visible{outline:3px solid #1d4ed8;outline-offset:-3px}
+@media(max-width:720px){.outils .rang{flex-direction:column;align-items:stretch}.outils .retour{align-self:flex-start;min-height:42px;margin-bottom:2px}.outils .choix-outil{justify-content:space-between;gap:0}.outils .choix-outil a{padding-inline:4px;min-height:44px}}
+@media print{.outils{display:none}}
+.top{z-index:21}.outils{top:68px}html{scroll-padding-top:122px}
+@media(max-width:720px){.top{position:static}.outils{top:0}html{scroll-padding-top:96px}}
+.autres{border-top:1px solid var(--line);padding-block:48px}
+.autres h2{font-size:1.5rem;margin:0 0 20px}
+.autres .choix{display:grid;gap:16px}
+@media(min-width:720px){.autres .choix{grid-template-columns:1fr 1fr}}
+.autres .choix a{display:block;background:var(--ink);color:#e2e8f0;border-radius:14px;padding:22px 24px;text-decoration:none}
+.autres .choix a:hover span{text-decoration:underline;text-underline-offset:4px}
+.autres img{height:28px;width:auto;display:block;margin-bottom:12px}
+.autres .tous{margin:20px 0 0;font-weight:700}
+</style>
+<style>
+.essai{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:28px 0 0;font-weight:600;line-height:1.35;color:inherit}
+.essai b,.essais b{display:inline-flex;align-items:center;gap:5px;background:#ffd84d;color:#0f172a;font-weight:800;font-size:.9rem;line-height:1.2;border-radius:6px;padding:5px 10px 5px 6px;white-space:nowrap}
+.essai svg,.essais svg{width:19px;height:19px;flex:none}
+.essai+*{margin-top:14px!important}
+.essais{margin:0;font-weight:600}.essais b{font-size:.8rem;padding:3px 8px 3px 5px;vertical-align:.08em}.essais svg{width:16px;height:16px}
+div.tool{position:relative}
+.geste{position:absolute;left:0;top:0;z-index:5;width:46px;height:46px;margin:-6px 0 0 -19px;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 3px 5px rgba(15,23,42,.35))}
+.geste.vu{opacity:1}.geste svg{width:100%;height:100%;display:block;transform-origin:40% 15%;transition:transform .16s}.geste.appui svg{transform:scale(.82)}
+.geste::before{content:"";position:absolute;left:19px;top:6px;width:36px;height:36px;margin:-18px;border-radius:50%;background:rgba(255,216,77,.75);transform:scale(0);transition:transform .2s}.geste.appui::before{transform:scale(1)}
+@media print{.essai,.essais,.geste{display:none}}
+</style>
 </head>
 <body>
 <aside class="preview" aria-label="Ouverture des ventes"><div class="wrap"><strong>Prochainement.</strong> Les achats ne sont pas encore ouverts. Cette page présente la version à venir.</div></aside>
 
 <header class="top"><div class="wrap">
   <a href="#haut" aria-label="izyrender, haut de page"><img src="/outils/izyrender/images/izyrender.webp" alt="izyrender"></a>
-  <nav aria-label="Dans cette page"><a href="/outils">Tous les outils</a><a href="#image">Image</a><a href="#dossier">Dossier PDF</a><a href="#film">Film</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Dans cette page"><a href="#image">Image</a><a href="#dossier">Dossier PDF</a><a href="#film">Film</a><a href="#questions">Questions</a></nav>
   <a class="btn sm" href="#prix">Voir les prix</a>
 </div></header>
+<nav class="outils" aria-label="Les outils SketchUp"><div class="rang"><a class="retour" href="/outils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Tous les outils</a><div class="choix-outil"><a href="/outils/izystudio">izystudio</a><a href="/outils/izylandscape">izylandscape</a><a href="/outils/izyrender" aria-current="page" style="--c:#3b82f6">izyrender</a></div></div></nav>
+
 
 <main id="haut">
 <div class="hero"><div class="wrap">
@@ -187,9 +226,11 @@ footer{padding-block:28px;font-size:.875rem}
     <h1>Votre maquette SketchUp, réaliste en un clic</h1>
     <div>
       <p class="lead">izyrender reconnaît vos matières et la lumière de votre scène, puis affiche l'image à côté du modèle. Il met aussi vos scènes en page dans un dossier PDF, et en fait un film.</p>
+      <p class="essais">Cette page s'essaie : 3 maquettes à manipuler, signalées par <b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b></p>
       <div class="acts"><a class="btn" href="#prix">Voir les prix</a><a class="btn ghost" href="#dossier">Voir le dossier PDF</a></div>
     </div>
   </div>
+  <p class="essai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b> <span>Cliquez sur Rendu, puis faites glisser l'image pour comparer.</span></p>
   <div class="tool">
     <div class="toolbar"><button class="render" id="render" type="button">Rendu</button><span id="status" role="status">Voici la vue SketchUp. Cliquez sur Rendu.</span></div>
     <div class="ba" id="ba" data-state="raw">
@@ -216,7 +257,8 @@ footer{padding-block:28px;font-size:.875rem}
   <div class="room"><img data-v="jour" src="/outils/izyrender/images/salon-jour.webp" alt="Un salon ouvert sur la salle à manger, de jour" width="1440" height="900" loading="lazy"><img data-v="lampadaire" src="/outils/izyrender/images/salon-lampadaire.webp" alt="Le même salon la nuit, éclairé par le lampadaire du canapé" width="1440" height="900" loading="lazy"><img data-v="suspension" src="/outils/izyrender/images/salon-suspension.webp" alt="Le même salon la nuit, éclairé par la suspension de la salle à manger" width="1440" height="900" loading="lazy"></div>
   <div class="copy">
     <h2 id="t-lum">Montrez aussi le salon à 20 heures</h2>
-    <fieldset class="when" id="when"><legend>Éclairage du salon</legend><label><input type="radio" name="vue" value="jour"><span>Jour</span></label><label><input type="radio" name="vue" value="lampadaire" checked><span>Lampadaire</span></label><label><input type="radio" name="vue" value="suspension"><span>Suspension</span></label></fieldset>
+    <p class="essai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b> <span>Changez l'éclairage du salon.</span></p>
+  <fieldset class="when" id="when"><legend>Éclairage du salon</legend><label><input type="radio" name="vue" value="jour"><span>Jour</span></label><label><input type="radio" name="vue" value="lampadaire" checked><span>Lampadaire</span></label><label><input type="radio" name="vue" value="suspension"><span>Suspension</span></label></fieldset>
     <ul class="points">
       <li><strong>Un clic droit sur le luminaire, et il éclaire.</strong> Toutes ses copies s'allument avec lui.</li>
       <li><strong>Chaque lampe a son variateur et sa teinte.</strong> Un tableau les réunit toutes, pour en régler plusieurs à la fois.</li>
@@ -231,6 +273,7 @@ footer{padding-block:28px;font-size:.875rem}
     <p class="lead">Vous avez déjà vos scènes dans SketchUp. izyrender les pose sur des feuilles, trouve l'échelle de chaque plan, remplit le cartouche et numérote le tout.</p>
   </div>
 
+  <p class="essai"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>Essayez</b> <span>Cochez vos pages, le dossier se compose.</span></p>
   <div class="maker">
     <fieldset class="scenes"><legend>Composez un dossier d'essai</legend><div id="scenes"></div><p id="count" role="status"></p></fieldset>
     <div class="desk">
@@ -336,16 +379,34 @@ footer{padding-block:28px;font-size:.875rem}
   <h2 id="t-fin" style="max-width:22ch">Votre prochain rendez-vous mérite mieux qu'une vue en arêtes noires</h2>
   <a class="btn" href="#prix">Voir les prix</a>
 </div></section>
+<section class="autres" aria-labelledby="autres-titre"><div class="wrap"><h2 id="autres-titre">Les autres outils SketchUp</h2><div class="choix"><a href="/outils/izystudio"><img src="/logos/izystudio.webp" alt="izystudio"><span>Dessiner la maison : murs, fenêtres, escaliers et cuisines.</span></a><a href="/outils/izylandscape"><img src="/logos/izylandscape.webp" alt="izylandscape"><span>Dessiner le jardin : terrain, ouvrages et plantations.</span></a></div><p class="tous"><a href="/outils">Voir tous les outils et les prix</a></p></div></section>
 </main>
 <footer><div class="wrap">Les Créateurs 3D. SketchUp est une marque de Trimble Inc. izyrender est indépendant de Trimble. <a href="/outils">Tous les outils</a>, <a href="/cgv">conditions de vente</a>, <a href="/mentions-legales">mentions légales</a>.</div></footer>
 
 <script>
+/* Démonstration de la première maquette */
+function demontrer(boite,pret,jouer,ranger){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;
+ const main=document.createElement('div');main.className='geste';main.setAttribute('aria-hidden','true');main.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M8.6 12.6V4.3a1.7 1.7 0 0 1 3.4 0v5.4l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 4.6a4.2 4.2 0 0 1-4.2 3.6h-2.2a4.2 4.2 0 0 1-3.4-1.7l-4-5.5a1.6 1.6 0 0 1 2.4-2z"/></svg>';boite.append(main);
+ let fini=false;const EV=['pointerdown','keydown','touchstart'];
+ const fin=()=>{if(fini)return;fini=true;io.disconnect();EV.forEach(n=>removeEventListener(n,fin,true));main.classList.remove('vu','appui');setTimeout(()=>main.remove(),400);ranger&&ranger();};
+ const g={pose:(x,y)=>{main.style.transform=`translate(${x}px,${y}px)`;},appui:v=>main.classList.toggle('appui',v),voir:v=>main.classList.toggle('vu',v),
+  temps:(ms,f)=>new Promise(ok=>{const t0=performance.now();(function pas(t){if(fini)return;const p=Math.min(1,Math.max(0,(t-t0)/ms));f&&f(p<.5?2*p*p:1-(2-2*p)**2/2);p<1?requestAnimationFrame(pas):ok();})(t0);})};
+ let vu=false,lance=false;const essai=()=>{if(fini||lance||!vu)return;if(!pret()){setTimeout(essai,300);return;}lance=true;g.temps(700).then(()=>jouer(g)).then(fin);};
+ const io=new IntersectionObserver(l=>{vu=l[l.length-1].isIntersecting;essai();},{threshold:.5});io.observe(boite);
+ EV.forEach(n=>addEventListener(n,fin,true));
+}
+
 const ba=document.getElementById('ba'),range=ba.querySelector('input'),btn=document.getElementById('render'),status=document.getElementById('status');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let run=0;
 const set=v=>{ba.style.setProperty('--x',v+'%');range.value=v};
 const move=(from,to,ms,id)=>new Promise(done=>{if(calm){set(to);return done()}const t0=performance.now();(function f(t){if(id!==run)return done();const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=p<.5?2*p*p:1-(2-2*p)**2/2;set(from+(to-from)*e);p<1?requestAnimationFrame(f):done()})(t0)});
 btn.addEventListener('click',async()=>{const id=++run;ba.dataset.state='done';range.disabled=false;status.textContent='Rendu affiché. Faites glisser pour comparer.';await move(100,0,1300,id);if(!calm)await new Promise(r=>setTimeout(r,900));if(id===run)await move(0,40,700,id)});
 range.addEventListener('input',()=>{run++;ba.style.setProperty('--x',range.value+'%')});
+const outil=document.querySelector('.tool');demontrer(outil,()=>ba.dataset.state==='raw',async g=>{
+ const o=outil.getBoundingClientRect(),b=btn.getBoundingClientRect(),x=b.left-o.left+b.width*.62,y=b.top-o.top+b.height*.6;
+ g.pose(x+90,y+110);g.voir(true);await g.temps(900,p=>g.pose(x+90*(1-p),y+110*(1-p)));g.appui(true);await g.temps(260);g.appui(false);btn.click();await g.temps(500);g.voir(false);
+});
 const lamps=document.getElementById('lamps');
 document.getElementById('when').addEventListener('change',e=>{lamps.dataset.vue=e.target.value;lamps.dataset.on=e.target.value!=='jour'});
 
