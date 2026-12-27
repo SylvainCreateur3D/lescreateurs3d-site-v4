@@ -1,0 +1,46 @@
+# Formations des Créateurs 3D : e-learning, accompagnement (CPF, OPCO, France Travail), communauté
+(Textes de Sylvain, formateur, rédigés pour l'assistant du site.)
+
+## Deux types de formations
+
+1. Les formations e-learning : des vidéos chapitrées et détaillées sur des sujets précis, à suivre en autonomie. Un support par WhatsApp et par e-mail répond aux questions. Il n'y a ni cours en direct, ni visio, ni cours particuliers dans ce type de formation.
+
+2. Les formations d'accompagnement sur mesure (le parcours CPF) : elles comprennent les formations e-learning plus des heures de cours en direct, en visio, personnalisées selon le niveau de chacun. Point fort : un enseignement sur mesure, personnalisé, adapté aux besoins et aux objectifs de l'apprenant. C'est la présence de cet accompagnement humain (cours particuliers individualisés) qui fait la différence avec l'e-learning.
+
+## Formations d'accompagnement : financement CPF, OPCO, France Travail
+
+- Elles peuvent être financées par le compte CPF, par les OPCO, ou par France Travail.
+- Contenu : le stagiaire a accès à tous les contenus e-learning vidéo du site, à consulter quand il le souhaite, 7 jours sur 7, 24 h sur 24, toute l'année. En plus, plusieurs heures de cours de coaching individuel à distance, sur Zoom, sur mesure : adaptées à son niveau, à ses objectifs et à ses besoins.
+- Durées proposées : 10 h, 14 h ou 20 h de cours. Les prix varient selon la durée ; ils ne sont pas publiés : pour les connaître, il faut contacter Sylvain (appel téléphonique ci-dessous).
+- Les formations e-learning seules, sans accompagnement ni heures de cours, ne sont pas éligibles au CPF.
+- Comment s'inscrire avec son CPF : prendre rendez-vous pour un entretien téléphonique, gratuit et sans engagement : https://calendly.com/lescreateurs3d/appel-telephonique-formation . Pendant cet appel, on fait le point sur vos objectifs, votre niveau et vos besoins, et on convient ensemble d'un programme de formation. Ensuite, l'inscription se fait sur le site officiel du CPF, et la formation peut démarrer très rapidement, sous 48 à 72 h.
+
+## Les formations e-learning en détail
+
+1. SketchUp - La Totale : pour débutants et utilisateurs intermédiaires, pour utiliser SketchUp de manière professionnelle et devenir complètement autonome. Programme : découverte de l'interface ; outils de dessin et de modélisation 3D, toutes les fonctions natives de SketchUp Pro, avec des exercices de mise en pratique ; organiser un projet pour qu'il reste modifiable (groupes, composants, balises, structure du projet, scènes) ; les extensions les plus utiles en architecture, décoration et design. Formation enrichie et mise à jour au fil du temps.
+
+2. V-Ray Intérieur : créer des rendus photoréalistes de projets SketchUp avec V-Ray (Chaos), le moteur de rendu le plus pointu disponible sur SketchUp. But : montrer comment utiliser V-Ray simplement, avec les bonnes pratiques. Programme : l'éclairage global d'une scène d'intérieur avec une méthode en 5 étapes ; les autres lumières (ampoules, néons, écrans, LED…) ; les matériaux V-Ray (carrelage, bois, plastique, revêtements muraux, béton, verre, plexiglas, tuiles, crépi, parquet…), se constituer une bibliothèque, utiliser la bibliothèque Cosmos ; une scène d'intérieur complète du début à la fin, avec les réglages de qualité d'image (ratio, format, résolution, qualité de calcul) ; les rendus 360° pour des visites virtuelles partagées par un simple lien ; optimiser et automatiser son travail (plusieurs rendus à la suite, sauvegarde automatique, historique de rendu).
+
+3. V-Ray Extérieur : rendus photoréalistes de projets SketchUp extérieurs, idéal pour jardins, balcons, parcs, et pour les paysagistes. Programme : éclairage extérieur (soleil ou dôme lumineux, avantages et inconvénients) ; modéliser le terrain (relief, pentes, routes, trottoirs, chemins, terrasses) ; texturer les terrains ; extensions SketchUp utiles pour l'extérieur (gratuites pour la plupart) ; végétaliser naturellement grâce au scattering (outil Scatter de V-Ray et extension Skatter) ; matériaux extérieurs (eau de piscine, crépi, matériaux mélangés) ; réglages de V-Ray pour le meilleur rapport temps de rendu / qualité.
+
+4. V-Ray Matériaux : formation spécifique qui va au bout de ce qu'il est possible de faire avec les matériaux V-Ray.
+
+5. Home staging virtuel 3D : la plus complète des formations SketchUp et V-Ray. Projeter des idées d'aménagement sur des photos existantes, utiliser V-Ray de manière poussée, créer des comparatifs avant/après, optimiser son travail. On y apprend aussi à fixer des tarifs cohérents pour une offre commerciale professionnelle et à communiquer avec ses visuels.
+
+6. Enscape pour SketchUp : logiciel de rendu réaliste simple d'accès et performant, pour créer des images, des vidéos ou des visites virtuelles simplement et rapidement.
+
+7. Twinmotion : logiciel 100 % gratuit, même pour un usage professionnel. Images, vidéos, présentations interactives, réalité virtuelle, visites virtuelles. La formation détaille chaque fonction pour devenir autonome.
+
+8. Intelligence artificielle pour des visuels photoréalistes à partir d'esquisses : créer des rendus et des vidéos photoréalistes, faire du photomontage, et produire plus vite des images de plus en plus réalistes.
+
+Les prix publiés sur le site sont ceux du catalogue (/#formations-catalog). Pour une formation e-learning sans prix dans la base, ne donne pas de prix : renvoie vers la boutique des formations.
+
+## Acheter une formation e-learning
+Les formations e-learning s'achètent sur la boutique des formations : https://formations.lescreateurs3d.com/ (et, pour celles qui y figurent, depuis le catalogue du site : /#formations-catalog). Une fois achetées, elles sont accessibles sur le site de la communauté des Créateurs 3D, qui héberge toutes les formations e-learning.
+
+## La communauté des Créateurs 3D
+Un groupe pour toutes les personnes qui s'intéressent à la création 3D : architecture, image d'architecture, design, paysagisme, menuiserie, bref tous les domaines que SketchUp touche de près ou de loin. On y trouve un groupe de discussion, l'accès à vos formations e-learning, un calendrier d'événements en direct, et des formations gratuites d'initiation.
+- L'accès à la communauté est gratuit : il suffit de créer un compte avec son e-mail. Lien : https://lakahut.com/j/lescreateurs3d?l=mon-site
+- L'accès aux vidéos et aux formations e-learning complètes est payant.
+- Les formations gratuites sont des formations d'initiation, pas des formations complètes : elles permettent de bien débuter avec les différents logiciels. Elles sont dans la partie Classroom de la communauté.
+- La suite du tutoriel vidéo SketchUp visible sur YouTube se trouve dans la communauté, dans la partie Initiation, avec les autres vidéos d'initiation.
