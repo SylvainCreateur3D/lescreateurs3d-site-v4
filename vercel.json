@@ -6,6 +6,14 @@
   },
   "rewrites": [
     {
+      "source": "/outils/:tool(izystudio|izylandscape|izyrender)",
+      "destination": "/outils/:tool/index.html"
+    },
+    {
+      "source": "/outils/izyrender/comparatif",
+      "destination": "/outils/izyrender/comparatif/index.html"
+    },
+    {
       "source": "/api/:path*",
       "destination": "/api/index.ts"
     },
