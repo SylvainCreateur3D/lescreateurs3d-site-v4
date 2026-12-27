@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Maximize2, Minimize2, Play } from 'lucide-react';
-import { buyUrl, PRICES_HT, formatPrice, PAYMENT_AVAILABLE, COMING_SOON, type PackKey } from '../lib/payments';
+import { buyUrl, formatPrice, LAUNCH_END, LAUNCH_PRICES, PAYMENT_AVAILABLE, COMING_SOON, type PackKey } from '../lib/payments';
 
 interface OutilsPageProps {
   onGoBack: () => void;
@@ -11,7 +11,11 @@ interface OutilsPageProps {
 const RENDER_BLUE: CSSProperties = { filter: 'hue-rotate(34deg) saturate(1.5)' };
 
 // Prix et offres pas encore en vente : le bouton l'annonce au lieu de mener à un paiement.
-const SOON = 'Bientôt disponible';
+const SOON = 'Prochainement';
+
+// Prix normal annoncé en toutes lettres : pas de prix barré.
+const launchNote = (then?: number) =>
+  then ? `Prix de lancement jusqu'au ${LAUNCH_END}, puis ${formatPrice(then)} HT` : undefined;
 
 type Tool = {
   name: string;
@@ -24,6 +28,7 @@ type Tool = {
   detail: string;
   note?: string;
   price?: string;
+  priceNote?: string;
   cta: { label: string; href?: string };
   /** Produit vendu par le serveur d'achat ; absent = pas encore en vente. */
   buy?: PackKey;
@@ -40,9 +45,10 @@ const DESIGN_TOOLS: Tool[] = [
     color: '#8b22f0',
     ink: '#6d28d9',
     pitch: 'Fenêtres, escaliers, cuisines, dressings en quelques clics.',
-    detail: "Configurators, Modeling, Media et Control : 4 barres d'outils pour modéliser plus vite dans SketchUp.",
-    price: formatPrice(PRICES_HT.suite),
-    cta: { label: 'Voir le détail', href: '/extensions' },
+    detail: 'Murs, menuiseries, escaliers, meubles, moulures et textures, directement dans SketchUp.',
+    price: formatPrice(LAUNCH_PRICES.izystudio.now),
+    priceNote: launchNote(LAUNCH_PRICES.izystudio.then),
+    cta: { label: 'Voir les détails', href: '/outils/izystudio' },
     buy: 'suite',
   },
   {
@@ -53,9 +59,8 @@ const DESIGN_TOOLS: Tool[] = [
     ink: '#15803d',
     pitch: "Jardin, terrasse, plantations : tout l'extérieur.",
     detail: 'Terrains, pentes, murets et végétation, directement autour de votre maison.',
-    note: SOON,
-    price: formatPrice(PRICES_HT.landscape),
-    cta: { label: 'Voir le détail', href: '/extensions' },
+    price: formatPrice(LAUNCH_PRICES.izylandscape.now),
+    cta: { label: 'Voir les détails', href: '/outils/izylandscape' },
     buy: 'landscape',
   },
   {
@@ -68,7 +73,9 @@ const DESIGN_TOOLS: Tool[] = [
     pitch: 'Des images, des vidéos et des présentations PDF.',
     detail: 'Sans réglage. Vos rendus alimentent vos visites 360° et votre maquette 3D, et vos présentations PDF se montent automatiquement.',
     note: "Aussi inclus dans l'abonnement Pro",
-    cta: { label: SOON },
+    price: formatPrice(LAUNCH_PRICES.izyrender.now),
+    priceNote: launchNote(LAUNCH_PRICES.izyrender.then),
+    cta: { label: 'Voir les détails', href: '/outils/izyrender' },
     // Pas encore de produit izyrender sur le serveur d'achat.
   },
 ];
@@ -312,16 +319,17 @@ export default function OutilsPage({ onGoBack }: OutilsPageProps) {
           <PlanCard className="border-2 border-[#0e7f81]">
             <PlanHead ink="#0e7f81" family="Communication" name="Pro" />
             <span className="text-4xl font-extrabold leading-none">
-              99 €<span className="text-base font-bold text-slate-500"> / an</span>
+              99 €<span className="text-base font-bold text-slate-500"> HT / an</span>
             </span>
+            <span className="-mt-1 text-sm font-bold text-slate-500">ou 12,50 € HT par mois</span>
             <Features items={['izypano, izy3d, izyproject sans limites', 'À votre marque']} ink="#0e7f81" />
             <span className="flex items-start gap-2 text-[15px] font-extrabold text-[#1d4ed8]">
               <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-[3]" /> izyrender inclus
             </span>
             <span className="text-xs font-semibold text-slate-500">izyrender reste actif tant que l'abonnement l'est.</span>
-            <PlanButton href="https://www.izypano.com" className="bg-[#0e7f81] text-white hover:bg-[#0b6b6d]">
-              Passer au Pro
-            </PlanButton>
+            <span className="mt-auto rounded-2xl bg-slate-100 py-3.5 text-center text-[15px] font-extrabold text-slate-500">
+              {SOON}
+            </span>
             <a
               href="https://www.izypano.com"
               target="_blank"
@@ -341,10 +349,12 @@ export default function OutilsPage({ onGoBack }: OutilsPageProps) {
             </span>
             <span className="text-xl font-extrabold">Pack complet</span>
             <span className="text-4xl font-extrabold leading-none">
-              −20 %<span className="text-base font-bold text-slate-400"> la 1re année</span>
+              {formatPrice(LAUNCH_PRICES.complete.now)}
+              <span className="text-base font-bold text-slate-400"> HT la 1re année</span>
             </span>
+            <span className="-mt-1 text-sm font-bold text-slate-300">{launchNote(LAUNCH_PRICES.complete.then)}</span>
             <Features
-              items={['Les 3 outils SketchUp, à vie', '1 an de Pro inclus', 'Ensuite, Pro au prix normal']}
+              items={['Les 3 outils SketchUp, à vie', '1 an de Pro inclus', '−20 % sur le Pack des 3 et le Pro réunis', 'Ensuite, Pro au prix normal']}
               ink="#c4b5fd"
               dark
             />
@@ -416,6 +426,7 @@ function ToolCard({ tool }: { tool: Tool }) {
             <span className="text-xl font-extrabold text-slate-900">
               {tool.price}
               <span className="text-xs font-bold text-slate-500"> HT, une fois</span>
+              {tool.priceNote && <span className="mt-1 block text-xs font-semibold text-slate-500">{tool.priceNote}</span>}
             </span>
           )}
           <div className="flex flex-wrap gap-2">
@@ -475,7 +486,7 @@ function ToolCard({ tool }: { tool: Tool }) {
                 href={tool.more}
                 className="rounded-full border border-slate-200 px-4 py-2.5 text-sm font-extrabold text-slate-800 transition-all hover:bg-slate-50"
               >
-                Voir le détail
+                Voir les détails
               </a>
             )}
           </div>
@@ -605,13 +616,17 @@ function ConceptionPlan() {
       <PlanHead ink="#6d28d9" family="Conception" name="Outils SketchUp" />
       <span className="text-sm font-bold text-slate-500">Achat unique, à vie</span>
       <div className="flex flex-col gap-3 font-bold">
-        <BuyRow label="izystudio" price={formatPrice(PRICES_HT.suite)} pack="suite" />
-        <BuyRow label="izylandscape" price={formatPrice(PRICES_HT.landscape)} pack="landscape" />
-        <BuyRow label="izyrender" price="—" />
+        <BuyRow label="izystudio" price={formatPrice(LAUNCH_PRICES.izystudio.now)} pack="suite" />
+        <BuyRow label="izylandscape" price={formatPrice(LAUNCH_PRICES.izylandscape.now)} pack="landscape" />
+        <BuyRow label="izyrender" price={formatPrice(LAUNCH_PRICES.izyrender.now)} />
         <div className="border-t border-dashed border-slate-200 pt-3 text-[#6d28d9]">
-          <BuyRow label="Pack des 3" price="—" />
+          <BuyRow label="Pack des 3" price={formatPrice(LAUNCH_PRICES.pack3.now)} />
         </div>
       </div>
+      <span className="text-xs font-semibold text-slate-500">
+        Prix de lancement jusqu'au {LAUNCH_END}, puis {formatPrice(LAUNCH_PRICES.izystudio.then!)} pour izystudio,{' '}
+        {formatPrice(LAUNCH_PRICES.izyrender.then!)} pour izyrender et {formatPrice(LAUNCH_PRICES.pack3.then!)} pour le Pack des 3.
+      </span>
       <span className="mt-auto text-xs font-semibold text-slate-500">
         Prix HT. Une clé pour 2 ordinateurs. Remboursement sous 14 jours.
       </span>
@@ -623,7 +638,7 @@ function BuyRow({ label, price, pack }: { label: string; price: string; pack?: P
   return (
     <div className="flex items-center gap-2 text-sm">
       <span className="flex-1 whitespace-nowrap">{label}</span>
-      <span className={`w-11 text-right whitespace-nowrap ${isOnSale(pack) ? '' : 'text-slate-400'}`}>{price}</span>
+      <span className={`w-11 text-right whitespace-nowrap `}>{price}</span>
       <SmallBuy pack={pack} />
     </div>
   );
@@ -638,7 +653,7 @@ function SmallBuy({ pack }: { pack?: PackKey }) {
       Acheter
     </a>
   ) : (
-    <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-400">Bientôt</span>
+    <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-500">{SOON}</span>
   );
 }
 
@@ -653,18 +668,5 @@ function Features({ items, ink, extra, dark }: { items: string[]; ink: string; e
       ))}
       {extra && <li className="pl-6 text-slate-400">{extra}</li>}
     </ul>
-  );
-}
-
-function PlanButton({ href, className, children }: { href: string; className: string; children: string }) {
-  const external = isExternal(href);
-  return (
-    <a
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className={`mt-auto rounded-2xl py-3.5 text-center text-[15px] font-extrabold transition-all active:scale-95 ${className}`}
-    >
-      {children}
-    </a>
   );
 }

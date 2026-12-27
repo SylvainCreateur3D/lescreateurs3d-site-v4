@@ -159,16 +159,10 @@ export default function ExtensionsPage({ onGoBack, embedded = false }: Extension
   const inSuite = SUITES.filter((suite) => SUITE_KEYS.includes(suite.key));
   const separate = inSuite.reduce((sum, suite) => sum + PRICES_HT[suite.key], 0);
   const suiteAmount = PRICES_HT.suite;
+  // Un pack annoncé mais pas en vente : bouton « Prochainement », sans action.
+  const onSale = (key: PackKey) => PAYMENT_AVAILABLE && !COMING_SOON.includes(key);
   const buy = (key: PackKey) => {
-    if (COMING_SOON.includes(key)) {
-      alert('Ce pack arrive très bientôt. Écrivez-nous à dautelle.sylvain@gmail.com pour être prévenu(e) dès sa sortie.');
-      return;
-    }
-    if (!PAYMENT_AVAILABLE) {
-      alert('Le paiement ouvre très bientôt. Écrivez-nous à dautelle.sylvain@gmail.com pour être prévenu(e) dès le lancement.');
-      return;
-    }
-    window.location.href = buyUrl(key);
+    if (onSale(key)) window.location.href = buyUrl(key);
   };
   const savedPercent = Math.round((1 - suiteAmount / separate) * 100);
   const goToSuite = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -299,7 +293,7 @@ export default function ExtensionsPage({ onGoBack, embedded = false }: Extension
             <div className="lg:col-span-5">
               <div className="space-y-4 rounded-3xl bg-white p-8 text-center text-slate-900 shadow-xl">
                 <p className="text-sm font-bold text-slate-400">
-                  <span className="line-through">{formatPrice(separate)} HT</span> pris séparément
+                  {formatPrice(separate)} HT pris séparément
                 </p>
                 <div className="text-5xl font-black sm:text-6xl">
                   {priceOf('suite')}
@@ -326,11 +320,12 @@ export default function ExtensionsPage({ onGoBack, embedded = false }: Extension
                 </label>
                 <p className="-mt-2 text-[11px] font-medium text-slate-400">Estimation : le montant exact est calculé au paiement.</p>
                 <button
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-[#204289] px-6 py-4 text-base font-bold text-white shadow-lg transition-all hover:scale-[1.03] active:scale-95"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-r from-indigo-600 to-[#204289] px-6 py-4 text-base font-bold text-white shadow-lg transition-all hover:scale-[1.03] active:scale-95"
+                  disabled={!onSale('suite')}
                   onClick={() => buy('suite')}
                 >
-                  Obtenir le pack complet
-                  <ArrowRight className="h-5 w-5" />
+                  {onSale('suite') ? 'Obtenir le pack complet' : 'Prochainement'}
+                  {onSale('suite') && <ArrowRight className="h-5 w-5" />}
                 </button>
                 <ul className="space-y-2 pt-2 text-left text-sm font-semibold text-slate-600">
                   {[
@@ -439,12 +434,13 @@ export default function ExtensionsPage({ onGoBack, embedded = false }: Extension
                         Accès à vie — regardez les vidéos de démo avant d'acheter
                       </p>
                       <button
-                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white rounded-xl transition-all hover:scale-105 active:scale-95 shadow-md cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white rounded-xl transition-all hover:scale-105 active:scale-95 shadow-md cursor-pointer disabled:pointer-events-none disabled:opacity-60"
                         style={{ backgroundColor: suite.colorHex }}
+                        disabled={!onSale(suite.key)}
                         onClick={() => buy(suite.key)}
                       >
-                        {COMING_SOON.includes(suite.key) ? 'Bientôt disponible' : "Acquérir cette barre d'outils"}
-                        <ArrowRight className="w-4 h-4" />
+                        {onSale(suite.key) ? "Acquérir cette barre d'outils" : 'Prochainement'}
+                        {onSale(suite.key) && <ArrowRight className="w-4 h-4" />}
                       </button>
                     </div>
                   </div>
@@ -469,11 +465,12 @@ export default function ExtensionsPage({ onGoBack, embedded = false }: Extension
             </p>
           </div>
           <button
-            className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-bold text-indigo-700 shadow-lg transition-all hover:scale-105 hover:bg-blue-50 active:scale-95"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-bold text-indigo-700 shadow-lg transition-all hover:scale-105 hover:bg-blue-50 active:scale-95 disabled:pointer-events-none disabled:opacity-70"
+            disabled={!onSale('suite')}
             onClick={() => buy('suite')}
           >
-            Obtenir le pack complet
-            <ArrowRight className="h-5 w-5" />
+            {onSale('suite') ? 'Obtenir le pack complet' : 'Prochainement'}
+            {onSale('suite') && <ArrowRight className="h-5 w-5" />}
           </button>
         </motion.section>
 

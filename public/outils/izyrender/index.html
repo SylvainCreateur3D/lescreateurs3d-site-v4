@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/jpeg" href="/flavicon.jpg?v=3">
+<link rel="canonical" href="https://lescreateurs3d.com/outils/izyrender">
+<meta property="og:title" content="Rendu réaliste, vidéo et présentation PDF dans SketchUp | izyrender">
+<meta property="og:description" content="Un clic sur Rendu, et votre vue SketchUp devient une image réaliste. izyrender compose aussi votre dossier PDF à l'échelle et votre film, sans quitter SketchUp.">
+<title>Rendu réaliste, vidéo et présentation PDF dans SketchUp | izyrender</title>
+<meta name="description" content="Un clic sur Rendu, et votre vue SketchUp devient une image réaliste. izyrender compose aussi votre dossier PDF à l'échelle et votre film, sans quitter SketchUp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--text:#475569;--line:#dbe2ea;--mist:#f3f6f9;--blue:#1d4ed8;--tool:#0b7a6e;--panel:#24282d;--wrap:1160px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:#fff}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{color:var(--ink);font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,4.6vw,3.65rem);line-height:1.05}
+h2{font-size:clamp(1.8rem,3.6vw,2.75rem);line-height:1.12}
+h3{font-size:1.2rem;line-height:1.35;letter-spacing:-.01em}
+strong{color:var(--ink);font-weight:700}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:24px}
+section{padding-block:clamp(56px,8vw,104px)}
+.lead{font-size:clamp(1.06rem,1.5vw,1.22rem);max-width:58ch}
+.note{font-size:.92rem;max-width:70ch}
+
+.preview{background:#eef2ff;border-bottom:1px solid #d5dcf5;color:#334155;font-size:.85rem}
+.preview .wrap{padding-block:10px}
+.preview strong{color:inherit}
+
+.top{position:sticky;top:0;z-index:20;background:var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.top img{height:26px;width:auto}
+.top nav{margin-left:auto;display:flex;gap:24px;font-weight:600;font-size:.95rem}
+.top nav a{text-decoration:none;color:#fff}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.top :focus-visible{outline-color:#fff}
+
+.btn{display:inline-block;font:inherit;font-weight:700;text-decoration:none;text-align:center;border-radius:10px;padding:14px 24px;line-height:1.25;color:#fff;background:var(--blue);border:2px solid var(--blue);cursor:pointer}
+.btn:hover{filter:brightness(.9)}
+.btn.sm{padding:9px 16px;font-size:.92rem}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#b8c3d1}
+
+/* Premier écran */
+.hero{padding-top:clamp(32px,4vw,52px)}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 56px}
+@media(min-width:1000px){.pitch{grid-template-columns:1.6fr 1fr;align-items:end}}
+.pitch>div{display:grid;gap:18px;justify-items:start}
+
+.tool{margin-top:32px;background:var(--panel);border-radius:14px;overflow:hidden}
+.toolbar{display:flex;align-items:center;gap:14px 18px;padding:12px 14px;color:#e5e9ee;font-size:.95rem;flex-wrap:wrap}
+.render{font:inherit;font-weight:700;color:#fff;background:var(--tool);border:0;border-radius:8px;padding:12px 26px;cursor:pointer}
+.render:hover{filter:brightness(1.12)}
+.toolbar :focus-visible{outline-color:#fff}
+.ba{--x:100%;position:relative;aspect-ratio:1403/789;overflow:hidden;background:#111}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .raw{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba::after{content:"";position:absolute;inset-block:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:800;pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ba:focus-within{outline:3px solid #fff;outline-offset:-3px}
+.ba[data-state=raw] .knob,.ba[data-state=raw]::after{display:none}
+.ba[data-state=raw] input{pointer-events:none}
+
+/* Lampes */
+.lamps{background:var(--mist);transition:background .5s}
+.lamps[data-on=true]{background:#2a1d14;color:#e8d8c8}
+.lamps[data-on=true] h2,.lamps[data-on=true] h3,.lamps[data-on=true] strong{color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:36px 64px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1.25fr 1fr}.split.flip>:first-child{order:2}.split.flip{grid-template-columns:1fr 1.25fr}}
+.room{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden}
+.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.room img{opacity:0;transition:opacity .6s}
+[data-vue=jour] [data-v=jour],[data-vue=lampadaire] [data-v=lampadaire],[data-vue=suspension] [data-v=suspension]{opacity:1}
+.copy{display:grid;gap:20px;align-content:start;justify-items:start}
+.when{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.when legend{padding:0;margin-bottom:10px;font-weight:700}
+.when label{position:relative;cursor:pointer}
+.when input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.when span{display:block;padding:10px 18px;border:2px solid currentColor;border-radius:10px;font-weight:700}
+.when input:checked+span{background:#e08a3c;border-color:#e08a3c;color:#1c120a}
+.when input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.lamps[data-on=true] :focus-visible,.lamps[data-on=true] input:focus-visible+span{outline-color:#fff}
+.points{list-style:none;display:grid;gap:16px}
+.points strong{display:block}
+
+.wide img{width:100%;border-radius:12px}
+.cols{display:grid;gap:28px 48px;margin-top:36px}
+@media(min-width:760px){.cols{grid-template-columns:repeat(3,1fr)}}
+
+/* Film */
+.film{background:var(--ink);color:#cbd5e1}
+.film h2,.film h3,.film strong{color:#fff}
+.frames{display:grid;grid-template-columns:16fr 9fr 5.06fr;gap:14px;align-items:end;margin-top:40px}
+.frames figcaption{font-size:.88rem;margin-top:8px}
+.frame{position:relative;overflow:hidden;border-radius:8px;background:#000}
+.frame img{position:absolute;width:100%;height:100%;inset:0}
+.frame .bg{object-fit:cover;filter:blur(14px) brightness(.75);transform:scale(1.15)}
+.frame .fg{object-fit:contain}
+
+/* Dossier PDF */
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.acts .btn{padding-inline:18px}
+.pdf{background:#dfe7f1}
+.maker{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 40px;margin-top:40px}
+@media(min-width:940px){.maker{grid-template-columns:300px minmax(0,1fr)}}
+.scenes{border:0;margin:0;padding:0;min-width:0}
+.scenes legend{font-weight:700;color:var(--ink);padding:0;margin-bottom:10px}
+.scenes label{display:grid;grid-template-columns:24px 1fr;gap:0 12px;padding:12px 0;border-top:1px solid #b9c6d6;cursor:pointer;color:var(--ink);font-weight:600;line-height:1.35}
+.scenes label span{grid-column:2;font-weight:400;font-size:.9rem;color:var(--text)}
+.scenes input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue)}
+#count{border-top:1px solid #b9c6d6;padding-top:14px;font-weight:700;color:var(--ink)}
+.desk{min-width:0}
+#sheet svg{display:block;width:100%;height:auto;background:#fff;box-shadow:0 14px 34px rgba(30,52,84,.2)}
+#sheet .none{aspect-ratio:420/297;display:grid;place-items:center;border:2px dashed #93a5bb;font-weight:600;padding:20px;text-align:center}
+#thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+#thumbs button{border:0;padding:0;background:#fff;cursor:pointer;outline:1px solid #b9c6d6}
+#thumbs button[aria-pressed=true]{outline:3px solid var(--blue)}
+#thumbs button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:0}
+#thumbs svg{display:block;width:100%;height:auto;pointer-events:none}
+.duo{display:grid;gap:32px 64px;margin-top:48px}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.duo ul{margin-top:12px;padding-left:20px;display:grid;gap:9px}
+
+.boards{margin-top:64px;display:grid;gap:56px}
+.boards h3{font-size:1.6rem;line-height:1.2}
+.boards h3+p{margin-top:10px;max-width:66ch}
+.plate{margin-top:22px;background:#fff;box-shadow:0 14px 34px rgba(30,52,84,.2)}
+.plate img{display:block;width:100%;height:auto}
+.plate .vue{display:none}
+.plate ul{display:none}
+.boards .more{margin-top:16px;max-width:66ch}
+@media(max-width:820px){.plate{padding:12px}.plate .feuille{display:none}.plate .vue{display:block}.plate ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 20px;list-style:none;margin:10px 0 0;padding:0}.plate li{display:flex;align-items:center;gap:14px;padding:6px 0;color:var(--ink);font-weight:600;line-height:1.35}.plate li svg{width:60px;flex:none}.plate li span{display:block;font-weight:400;font-size:.9rem;color:var(--text)}}
+
+/* Prix */
+.offers{display:grid;gap:28px;margin-top:36px}
+@media(min-width:860px){.offers{grid-template-columns:1.15fr 1fr;align-items:start}}
+.offer{border:2px solid var(--line);border-radius:16px;padding:clamp(24px,3.4vw,40px);display:grid;gap:18px;justify-items:start}
+.offer.main{border-color:var(--blue)}
+.offer h3{font-size:1.45rem}
+.big{font-size:clamp(2.6rem,5vw,3.7rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.big span{font-size:1.02rem;font-weight:600;letter-spacing:0;color:var(--text)}
+.offer ul{padding-left:20px;display:grid;gap:8px}
+
+.facts{margin-top:32px}
+.facts div{display:grid;gap:4px 40px;padding-block:18px;border-top:1px solid var(--line)}
+.facts div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700;color:var(--ink)}
+@media(min-width:760px){.facts div{grid-template-columns:240px 1fr}}
+
+.faq{max-width:820px;margin-top:32px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;color:var(--ink);font-weight:700;padding:18px 36px 18px 0;position:relative;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:1.5rem;font-weight:500}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding-bottom:20px;max-width:68ch}
+.end{background:var(--mist)}
+.end .wrap{display:grid;gap:20px;justify-items:start}
+footer{padding-block:28px;font-size:.875rem}
+@media(max-width:720px){.top nav{display:none}.top .btn{margin-left:auto}.pitch .acts,.pitch .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.versus{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}.versus p{max-width:60ch}
+@media(max-width:720px){.versus .btn{width:100%}.when{gap:6px}.when span{padding:10px;font-size:.95rem}}
+</style>
+</head>
+<body>
+<aside class="preview" aria-label="Ouverture des ventes"><div class="wrap"><strong>Prochainement.</strong> Les achats ne sont pas encore ouverts. Cette page présente la version à venir.</div></aside>
+
+<header class="top"><div class="wrap">
+  <a href="#haut" aria-label="izyrender, haut de page"><img src="/outils/izyrender/images/izyrender.webp" alt="izyrender"></a>
+  <nav aria-label="Dans cette page"><a href="/outils">Tous les outils</a><a href="#image">Image</a><a href="#dossier">Dossier PDF</a><a href="#film">Film</a><a href="#questions">Questions</a></nav>
+  <a class="btn sm" href="#prix">Voir les prix</a>
+</div></header>
+
+<main id="haut">
+<div class="hero"><div class="wrap">
+  <div class="pitch">
+    <h1>Votre maquette SketchUp, réaliste en un clic</h1>
+    <div>
+      <p class="lead">izyrender reconnaît vos matières et la lumière de votre scène, puis affiche l'image à côté du modèle. Il met aussi vos scènes en page dans un dossier PDF, et en fait un film.</p>
+      <div class="acts"><a class="btn" href="#prix">Voir les prix</a><a class="btn ghost" href="#dossier">Voir le dossier PDF</a></div>
+    </div>
+  </div>
+  <div class="tool">
+    <div class="toolbar"><button class="render" id="render" type="button">Rendu</button><span id="status" role="status">Voici la vue SketchUp. Cliquez sur Rendu.</span></div>
+    <div class="ba" id="ba" data-state="raw">
+      <img src="/outils/izyrender/images/avec-izyrender.webp" alt="Le même séjour rendu par izyrender : parquet, rideaux rouges et lumière du jour" width="1403" height="789">
+      <img class="raw" src="/outils/izyrender/images/export-sketchup.webp" alt="Le séjour tel qu'il s'affiche dans SketchUp, avec ses arêtes noires" width="1403" height="789">
+      <span class="knob" aria-hidden="true">↔</span>
+      <input type="range" min="0" max="100" value="100" aria-label="Comparer la vue SketchUp et le rendu" disabled>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">Les deux images viennent du même modèle ; seuls les tableaux au mur ont été remplacés. Ici le calcul est déjà fait ; dans SketchUp, sa durée dépend de la scène et de votre ordinateur.</p>
+</div></div>
+
+<section id="image" aria-labelledby="t-mat"><div class="wrap">
+  <h2 id="t-mat" style="max-width:20ch">Le premier rendu est déjà présentable</h2>
+  <div class="cols">
+    <div><h3>Les matières se règlent seules</h3><p>Bois, verre, métal, eau : izyrender les reconnaît à leur nom, en quatre langues. Vous corrigez seulement ce qui vous gêne.</p></div>
+    <div><h3>La pelouse a de vrais brins</h3><p>L'herbe pousse sur vos matières de gazon. Vous choisissez la hauteur, la densité, les fleurs et le trèfle.</p></div>
+    <div><h3>La retouche est immédiate</h3><p>Neuf curseurs agissent sur l'image sans relancer le calcul. Pour flouter l'arrière-plan, vous cliquez sur ce qui doit rester net.</p></div>
+  </div>
+  <figure class="wide" style="margin-top:44px"><img src="/outils/izyrender/images/jardin.webp" alt="Rendu extérieur : une allée entre deux épicéas, herbe haute au premier plan et arrière-plan flou" width="1441" height="811" loading="lazy"><figcaption class="note" style="margin-top:10px">Rendu izyrender. Les plantes 3D demandent aussi izylandscape.</figcaption></figure>
+</div></section>
+
+<section class="lamps" id="lamps" data-on="true" data-vue="lampadaire" aria-labelledby="t-lum"><div class="wrap split">
+  <div class="room"><img data-v="jour" src="/outils/izyrender/images/salon-jour.webp" alt="Un salon ouvert sur la salle à manger, de jour" width="1440" height="900" loading="lazy"><img data-v="lampadaire" src="/outils/izyrender/images/salon-lampadaire.webp" alt="Le même salon la nuit, éclairé par le lampadaire du canapé" width="1440" height="900" loading="lazy"><img data-v="suspension" src="/outils/izyrender/images/salon-suspension.webp" alt="Le même salon la nuit, éclairé par la suspension de la salle à manger" width="1440" height="900" loading="lazy"></div>
+  <div class="copy">
+    <h2 id="t-lum">Montrez aussi le salon à 20 heures</h2>
+    <fieldset class="when" id="when"><legend>Éclairage du salon</legend><label><input type="radio" name="vue" value="jour"><span>Jour</span></label><label><input type="radio" name="vue" value="lampadaire" checked><span>Lampadaire</span></label><label><input type="radio" name="vue" value="suspension"><span>Suspension</span></label></fieldset>
+    <ul class="points">
+      <li><strong>Un clic droit sur le luminaire, et il éclaire.</strong> Toutes ses copies s'allument avec lui.</li>
+      <li><strong>Chaque lampe a son variateur et sa teinte.</strong> Un tableau les réunit toutes, pour en régler plusieurs à la fois.</li>
+      <li><strong>Les rideaux et les abat-jour laissent passer la lumière.</strong></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="pdf" id="dossier" aria-labelledby="t-pdf"><div class="wrap">
+  <div class="pitch">
+    <h2 id="t-pdf">Cochez vos scènes, votre dossier PDF est mis en page</h2>
+    <p class="lead">Vous avez déjà vos scènes dans SketchUp. izyrender les pose sur des feuilles, trouve l'échelle de chaque plan, remplit le cartouche et numérote le tout.</p>
+  </div>
+
+  <div class="maker">
+    <fieldset class="scenes"><legend>Composez un dossier d'essai</legend><div id="scenes"></div><p id="count" role="status"></p></fieldset>
+    <div class="desk">
+      <div id="sheet" role="img"></div>
+      <div id="thumbs" role="group" aria-label="Feuilles du dossier"></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">Démonstration dessinée pour cette page, d'après la mise en page d'izyrender. Le séjour et les deux planches sortent vraiment d'izyrender.</p>
+
+  <div class="boards">
+    <article><h3>Planche matériaux : chaque matière à sa place</h3>
+      <p>Cochez les matières à montrer. izyrender prend leur échantillon dans votre modèle et le relie à l'endroit où on le voit.</p>
+      <div class="plate" id="p-mats"></div>
+      <p class="more">L'échantillon peut aussi être une couleur unie ou votre propre photo. Le nom se modifie, pour indiquer une référence ou une marque.</p>
+    </article>
+    <article><h3>Planche mobilier : quantités et dimensions déjà remplies</h3>
+      <p>Cochez les meubles. izyrender compte ceux de votre modèle, relève leurs dimensions et relie chacun à la vue.</p>
+      <div class="plate" id="p-furn"></div>
+      <p class="more">Les meubles se montrent de face, de dessus, ou avec votre propre image, et les dimensions se masquent. Avec izylandscape, la même planche présente vos végétaux par espèce.</p>
+    </article>
+  </div>
+  <p class="note" style="margin-top:28px">Extraits de vrais PDF créés par izyrender à partir du modèle SketchUp de ce séjour. Les noms affichés ont été saisis dans la fenêtre ; les quantités, les dimensions et les traits sont automatiques. Pour être comptés, les meubles doivent être des composants ou des groupes nommés.</p>
+
+  <div class="duo">
+    <div><h3>izyrender s'en charge</h3><ul>
+      <li>La plus grande échelle normalisée qui tient sur la feuille</li>
+      <li>La barre d'échelle et la flèche du nord</li>
+      <li>Le cartouche, les numéros de feuille et la liste des plans</li>
+      <li>Les traits des planches matériaux et mobilier, placés sans se croiser</li>
+      <li>Avec izystudio : les repères F1, P1 sur les plans, le tableau des menuiseries et la ligne de foulée des escaliers</li>
+    </ul></div>
+    <div><h3>Vous gardez la main</h3><ul>
+      <li>Du A4 au A0, en paysage ou en portrait</li>
+      <li>Une à six vues par feuille, ou une disposition libre à la souris</li>
+      <li>Cinq styles de cartouche, avec votre logo et votre couleur</li>
+      <li>Des textes et des photos à côté de vos vues</li>
+      <li>Un QR code sur la feuille, vers la visite 360° ou la maquette 3D du projet</li>
+      <li>L'aperçu de chaque feuille avant de créer le PDF</li>
+    </ul></div>
+  </div>
+  <p class="note" style="margin-top:28px"><strong>Un dossier pour présenter, pas pour coter.</strong> Les vues sont des images à l'échelle, sans cotes. Prévoyez une scène par vue, en projection parallèle pour les plans.</p>
+</div></section>
+
+<section class="film" id="film" aria-labelledby="t-film"><div class="wrap">
+  <h2 id="t-film" style="max-width:22ch">Deux scènes suffisent pour faire un film</h2>
+  <p class="lead" style="margin-top:18px">La caméra va d'une scène à l'autre, et vous corrigez son trajet à la souris. Les portes animées s'ouvrent à son approche. Le montage se fait dans la même fenêtre : fondus, titres, logo, musique.</p>
+  <div class="frames">
+    <figure><div class="frame" style="aspect-ratio:16/9"><img class="fg" src="/outils/izyrender/images/avec-izyrender.webp" alt="" loading="lazy"></div><figcaption>Site, réunion</figcaption></figure>
+    <figure><div class="frame" style="aspect-ratio:1"><img class="bg" src="/outils/izyrender/images/avec-izyrender.webp" alt="" loading="lazy"><img class="fg" src="/outils/izyrender/images/avec-izyrender.webp" alt="" loading="lazy"></div><figcaption>Publication carrée</figcaption></figure>
+    <figure><div class="frame" style="aspect-ratio:9/16"><img class="bg" src="/outils/izyrender/images/avec-izyrender.webp" alt="" loading="lazy"><img class="fg" src="/outils/izyrender/images/avec-izyrender.webp" alt="" loading="lazy"></div><figcaption>Reels, Shorts</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>Un film, trois formats</h3><p>Horizontal, carré ou vertical. Le plan reste entier, sur un fond flou.</p></div>
+    <div><h3>Une image fixe devient un plan</h3><p>Zoom lent, glissé, ou rideau avant et après à partir de la photo de l'existant.</p></div>
+    <div><h3>Rapide ou réaliste</h3><p>Le film en vue SketchUp est rapide. Le film réaliste se calcule longtemps : lancez-le le soir, le temps estimé s'affiche avant.</p></div>
+  </div>
+</div></section>
+
+<section id="prix" aria-labelledby="t-prix"><div class="wrap">
+  <h2 id="t-prix">Achetez-le, ou prenez-le avec le Pro</h2>
+  <div class="offers">
+    <div class="offer main"><h3>izyrender, à vie</h3>
+      <p class="big">129 € <span>HT, une fois (154,80 € TTC en France)</span></p>
+      <p class="note">Prix de lancement jusqu'au 31 janvier 2027, puis 179 € HT.</p>
+      <p>Pour travailler vos images, vos films et vos dossiers dans SketchUp, sans abonnement.</p>
+      <ul><li>Image, vidéo et présentation PDF</li><li>2 ordinateurs</li><li>2 mois de mises à jour inclus</li><li>Remboursement sous 14 jours</li></ul>
+      <button class="btn" type="button" disabled style="background:#e2e8f0;color:#334155;cursor:default">Prochainement</button>
+    </div>
+    <div class="offer"><h3>Pro</h3>
+      <p class="big">99 € <span>HT par an (118,80&nbsp;€ TTC en France)</span></p>
+      <p>Pour publier aussi vos projets en ligne avec izypano, izy3d et izyproject.</p>
+      <ul><li>izyrender inclus tant que l'abonnement est actif</li><li>Les trois outils en ligne, à votre marque</li><li>Ou 12,50&nbsp;€ HT par mois, sans engagement</li></ul>
+      <button class="btn ghost" type="button" disabled style="opacity:.65;cursor:default">Prochainement</button>
+    </div>
+  </div>
+  <p class="note" style="margin-top:22px">Vous prenez aussi izystudio et izylandscape ? Le Pack des 3 réunit les trois outils SketchUp, à vie, pour 199 € HT au lancement, puis 299 € HT à partir du 1er février 2027.</p>
+  <div class="versus"><p><strong>Vous hésitez avec Enscape ou D5 Render ?</strong> Formules, planches PDF, film, visite en ligne : les trois côte à côte.</p><a class="btn ghost" href="/outils/izyrender/comparatif">Voir le comparatif</a></div>
+</div></section>
+
+<section style="padding-top:0" aria-labelledby="t-faits"><div class="wrap">
+  <h2 id="t-faits">À vérifier avant d'acheter</h2>
+  <dl class="facts">
+    <div><dt>Installation</dt><dd>Au premier rendu, izyrender télécharge son moteur (environ 400 Mo). Prévoyez 1,5 Go libres. Pas besoin de droits administrateur.</dd></div>
+    <div><dt>Windows et Mac</dt><dd>Fonctionne sous Windows. La version Mac n'est pas encore confirmée.</dd></div>
+    <div><dt>Carte graphique</dt><dd>Une carte dédiée est conseillée, surtout pour l'aperçu en temps réel. Sans elle, le processeur prend le relais, plus lentement.</dd></div>
+    <div><dt>Versions de SketchUp</dt><dd>La version minimale sera précisée à l'ouverture des ventes.</dd></div>
+    <div><dt>Internet</dt><dd>Nécessaire pour télécharger le moteur, les ciels et les plantes 3D, et pour l'envoi en ligne.</dd></div>
+  </dl>
+</div></section>
+
+<section id="questions" style="padding-top:0" aria-labelledby="t-faq"><div class="wrap">
+  <h2 id="t-faq">Questions fréquentes</h2>
+  <div class="faq">
+    <details><summary>Faut-il savoir régler un moteur de rendu ?</summary><p>Non. Les matières sont reconnues à leur nom et l'exposition se règle seule. Les réglages existent si vous voulez aller plus loin : ciel, soleil, lampes, reflets, relief.</p></details>
+    <details><summary>Combien de temps prend un rendu ?</summary><p>Cela dépend de la scène, de la qualité et de l'ordinateur. Vous avez quatre qualités, de Brouillon à Ultra. Sur notre ordinateur d'essai, une image 360° demande 10 à 30 secondes. Un film réaliste d'une minute y demande près de trois heures pour un salon meublé.</p></details>
+    <details><summary>Les planches PDF remplacent-elles un logiciel de plans ?</summary><p>Non. Elles servent à présenter le projet. Les vues sont des images à l'échelle, sans cotation.</p></details>
+    <details><summary>Faut-il posséder izystudio ou izylandscape ?</summary><p>Non, izyrender marche sur n'importe quel modèle SketchUp. Le tableau des menuiseries lit les fenêtres et portes d'izystudio, et les plantes 3D viennent d'izylandscape.</p></details>
+    <details><summary>Que se passe-t-il si j'arrête le Pro ?</summary><p>izyrender s'arrête avec l'abonnement. Si vous l'avez acheté à part ou dans le Pack des 3, il reste à vous.</p></details>
+  </div>
+</div></section>
+
+<section class="end" aria-labelledby="t-fin"><div class="wrap">
+  <h2 id="t-fin" style="max-width:22ch">Votre prochain rendez-vous mérite mieux qu'une vue en arêtes noires</h2>
+  <a class="btn" href="#prix">Voir les prix</a>
+</div></section>
+</main>
+<footer><div class="wrap">Les Créateurs 3D. SketchUp est une marque de Trimble Inc. izyrender est indépendant de Trimble. <a href="/outils">Tous les outils</a>, <a href="/cgv">conditions de vente</a>, <a href="/mentions-legales">mentions légales</a>.</div></footer>
+
+<script>
+const ba=document.getElementById('ba'),range=ba.querySelector('input'),btn=document.getElementById('render'),status=document.getElementById('status');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let run=0;
+const set=v=>{ba.style.setProperty('--x',v+'%');range.value=v};
+const move=(from,to,ms,id)=>new Promise(done=>{if(calm){set(to);return done()}const t0=performance.now();(function f(t){if(id!==run)return done();const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=p<.5?2*p*p:1-(2-2*p)**2/2;set(from+(to-from)*e);p<1?requestAnimationFrame(f):done()})(t0)});
+btn.addEventListener('click',async()=>{const id=++run;ba.dataset.state='done';range.disabled=false;status.textContent='Rendu affiché. Faites glisser pour comparer.';await move(100,0,1300,id);if(!calm)await new Promise(r=>setTimeout(r,900));if(id===run)await move(0,40,700,id)});
+range.addEventListener('input',()=>{run++;ba.style.setProperty('--x',range.value+'%')});
+const lamps=document.getElementById('lamps');
+document.getElementById('when').addEventListener('change',e=>{lamps.dataset.vue=e.target.value;lamps.dataset.on=e.target.value!=='jour'});
+
+/* Dossier PDF : feuilles A3 dessinées en millimètres */
+const IMG='/outils/izyrender/images/avec-izyrender.webp',INK='#111827',BL='#1d4ed8';
+const T=(x,y,s,txt,o='')=>`<text x="${x}" y="${y}" font-size="${s}" ${o}>${txt}</text>`;
+const B='font-weight="700"',M='text-anchor="middle"',G='fill="#64748b"';
+const block=(title,scale,num,tot)=>`<rect x="8" y="8" width="404" height="281" fill="none" stroke="${INK}" stroke-width=".7"/>
+<g stroke="${INK}" stroke-width=".5" fill="none"><rect x="202" y="245" width="210" height="44" fill="#fff"/><path d="M254 245v44M362 245v44M254 267H412"/></g>
+${T(207,256,6.4,'Votre agence',B)}${T(207,264,4.6,'Logo et adresse',G)}${T(259,259,7,"Rénovation d'un appartement",B)}${T(259,281,7,title,B)}
+${T(367,259,5,'Phase : APD')}${T(367,277,6.2,scale,B+` fill="${BL}"`)}${T(367,285,5,`Feuille ${num}/${tot}`)}`;
+const north=`<g transform="translate(396 26)"><path d="M0-9 4 6 0 3-4 6Z" fill="${INK}"/>${T(0,-11,5,'N',B+' '+M)}</g>`;
+const tag=(x,y,s)=>`<circle cx="${x}" cy="${y}" r=".33" fill="#fff" stroke="${INK}" stroke-width=".03"/><text x="${x}" y="${y+.1}" font-size=".27" ${B} ${M}>${s}</text>`;
+/* Le plan est en mètres : 1 m = 20 mm sur la feuille, donc au 1/50 */
+const wh=(x,w,y)=>`<rect x="${x}" y="${y}" width="${w}" height=".3" fill="#dbeafe" stroke="${INK}" stroke-width=".03"/><path d="M${x} ${y+.15}h${w}" stroke="${INK}" stroke-width=".03"/>`;
+const wv=(y,h,x)=>`<rect x="${x}" y="${y}" width=".3" height="${h}" fill="#dbeafe" stroke="${INK}" stroke-width=".03"/><path d="M${x+.15} ${y}v${h}" stroke="${INK}" stroke-width=".03"/>`;
+const chair=(x,y)=>`<rect x="${x}" y="${y}" width=".45" height=".45" rx=".1"/>`;
+const plan=`<g transform="translate(85 38) scale(20)">
+<rect width="12.5" height="8.5" fill="#fff"/><path fill="${INK}" fill-rule="evenodd" d="M0 0H12.5V8.5H0ZM.3 .3V8.2H12.2V.3Z"/>
+<path fill="${INK}" d="M7.5 .3h.15v7.9H7.5ZM7.65 4.5h4.55v.15H7.65ZM.3 4.1h1v.2h-1ZM5.9 4.1h1.6v.2H5.9Z"/>
+${wh(2.6,1.5,0)}${wh(9.3,1.5,0)}${wv(5.4,1.5,0)}${wv(5.9,1.2,12.2)}
+<g fill="#fff"><rect x="5.9" y="8.18" width=".9" height=".34"/><rect x="7.48" y="1.6" width=".19" height=".83"/><rect x="7.48" y="6.4" width=".19" height=".83"/></g>
+<g fill="none" stroke="${INK}" stroke-width=".03"><path d="M5.9 8.2v-.9a.9.9 0 0 1 .9.9M7.65 1.6h.83a.83.83 0 0 1-.83.83M7.65 6.4h.83a.83.83 0 0 1-.83.83"/>
+<g stroke="#64748b"><rect x="2.4" y="1.5" width="2.2" height="1" rx=".45"/>${chair(2.7,.98)}${chair(3.8,.98)}${chair(2.7,2.57)}${chair(3.8,2.57)}
+<rect x="1.1" y="6.9" width="2.5" height="1" rx=".12"/><rect x="1.3" y="6.9" width="2.1" height=".7" rx=".08"/><rect x="1.6" y="5.5" width="1.5" height=".7" rx=".08"/><rect x="5.9" y="4.75" width="1.5" height=".3"/>
+<path d="M8.9 .3v.6h3.3M11.6 .9v2.4h.6"/><rect x="9.6" y=".4" width=".8" height=".4" rx=".06"/><circle cx="11.9" cy="1.7" r=".15"/><circle cx="11.9" cy="2.2" r=".15"/>
+<rect x="9.3" y="6.1" width="1.6" height="2" rx=".08"/><path d="M9.3 7.5h1.6"/></g></g>
+<g fill="${INK}" font-size=".34" ${M}><text x="6" y="2.2">Repas</text><text x="4.9" y="6.6">Séjour</text><text x="9.6" y="2.7">Cuisine</text><text x="9.7" y="5.5">Chambre</text></g>
+${tag(3.35,-.45,'F1')}${tag(10.05,-.45,'F1')}${tag(-.45,6.15,'F1')}${tag(12.95,6.5,'F2')}${tag(6.35,8.95,'P1')}${tag(7.05,2.02,'PI')}${tag(7.05,6.82,'PI')}</g>
+<g transform="translate(18 228)"><rect width="20" height="3" fill="${INK}"/><rect x="20" width="20" height="3" fill="#fff" stroke="${INK}" stroke-width=".4"/>${T(0,9,5,'0',M)}${T(20,9,5,'1',M)}${T(42,9,5,'2 m',M)}</g>${north}`;
+/* Vraies planches sorties d'izyrender (extraits de PDF, 2000 × 1237 px pour 237,5 mm) ; ordre = ordre des cases */
+const PM='/outils/izyrender/images/planche-materiaux.webp',PF='/outils/izyrender/images/planche-mobilier.webp';
+const matsItems=['Peinture grise','Peinture blanche','Rideau rouge','Cannage','Coussin gris','Tapis clair','Parquet','Laine'].map(n=>({n}));
+const furnItems=[['Suspension','L 117 × P 117 × H 78 cm'],['Étagères','L 118 × P 25 × H 141 cm'],['Caoutchouc en pot','H 134 cm'],['Fauteuil','L 77 × P 68 × H 76 cm'],['Table de repas','L 220 × P 100 × H 73 cm'],['Chaise × 4','L 47 × P 49 × H 93 cm'],['Croton en pot','L 87 × P 76 × H 137 cm'],['Canapé','L 231 × P 98 × H 76 cm']].map(([n,sub])=>({n,sub}));
+const cell=(src,i)=>`<svg aria-hidden="true" viewBox="1578.5 ${78+i*144.35} 125 125"><image href="${src}" width="2000" height="1237"/></svg>`;
+const sheetOf=(src)=>`<image href="${src}" x="24" y="14" width="370" height="228.8"/>`;
+const board=sheetOf(PM),fboard=sheetOf(PF);
+for(const[id,name,src,items]of[['p-mats','Planche matériaux',PM,matsItems],['p-furn','Planche mobilier',PF,furnItems]])
+  document.getElementById(id).innerHTML=`<img class="feuille" src="${src}" width="2000" height="1237" alt="${name} du séjour : ${items.map(i=>i.n+(i.sub?', '+i.sub:'')).join(' ; ')}"><img class="vue" src="${IMG}" alt="" width="1403" height="789"><ul>${items.map((it,i)=>`<li>${cell(src,i)}<div>${it.n}${it.sub?`<span>${it.sub}</span>`:''}</div></li>`).join('')}</ul>`;
+const rows=[['Repère','Qté','Désignation','L × H (mm)','Allège','Matériau'],['F1','3','Fenêtre, 2 vantaux','1500 × 1350','900','PVC'],['F2','1','Fenêtre, 2 vantaux','1200 × 1350','900','PVC'],['P1','1',"Porte d'entrée",'900 × 2150','–','Aluminium'],['PI','2','Porte intérieure','830 × 2040','–','Bois']];
+const cols=[20,62,96,212,294,340];
+const table=`${T(20,30,10,'Menuiseries',B+` fill="${BL}"`)}<rect x="14" y="38" width="392" height="20" fill="#e8ecf1"/><path d="M14 58H406" stroke="${BL}"/>
+${rows.map((r,i)=>(i&&i%2===0?`<rect x="14" y="${38+i*22}" width="392" height="22" fill="#f5f7fa"/>`:'')+r.map((c,k)=>T(cols[k],(i?53:52)+i*22,9,c,i&&k?'':B)).join('')).join('')}`;
+const DOC=[
+ {id:'cover',name:'Page de garde',kind:'Votre logo, votre titre et la liste des plans',on:1},
+ {id:'view',name:'Séjour',kind:'Rendu izyrender',title:'Séjour',scale:'Sans échelle',on:1,body:`<image href="${IMG}" x="14" y="14" width="392" height="220.4"/>`},
+ {id:'plan',name:'Plan du logement',kind:"Vue à l'échelle",title:'Plan du logement',scale:'Échelle 1/50',on:1,body:plan},
+ {id:'mats',name:'Planche matériaux',kind:'Échantillons reliés à la vue',title:'Matériaux',scale:'Sans échelle',on:1,body:board},
+ {id:'furn',name:'Planche mobilier',kind:'Quantités et dimensions du modèle',title:'Mobilier',scale:'Sans échelle',on:1,body:fboard},
+ {id:'join',name:'Tableau des menuiseries',kind:"Rempli d'après les menuiseries izystudio",title:'Menuiseries',scale:'Sans échelle',on:0,body:table}];
+const two=n=>String(n).padStart(2,'0');let cur='plan';
+const list=document.getElementById('scenes'),sheet=document.getElementById('sheet'),thumbs=document.getElementById('thumbs'),count=document.getElementById('count');
+const svg=b=>`<svg viewBox="0 0 420 297" font-family="Arial,Helvetica,sans-serif" fill="${INK}" aria-hidden="true">${b}</svg>`;
+function draw(){
+  const on=DOC.filter(d=>d.on),num=on.filter(d=>d.id!=='cover'),tot=two(num.length);
+  const page=d=>d.id==='cover'
+    ?svg(`<rect x="8" y="8" width="404" height="281" fill="none" stroke="#94a3b8" stroke-width=".5"/>${T(210,40,9,'Votre agence',B+' '+M)}<path d="M180 72h60" stroke="${BL}" stroke-width="1.2"/>${T(210,104,23,"Rénovation d'un appartement",B+' '+M)}${T(210,122,8,'Avant-projet',M+' '+G)}
+      ${num.length?T(110,160,8,'Liste des plans',B+` fill="${BL}"`)+`<path d="M110 165H310" stroke="${BL}" stroke-width=".6"/>`:''}${num.map((s,i)=>T(110,179+i*15,8.5,two(i+1),B+` fill="${BL}"`)+T(128,179+i*15,8.5,s.title)+T(310,179+i*15,8.5,s.scale.replace('Échelle ',''),'text-anchor="end" '+G)).join('')}`)
+    :svg(d.body+block(d.title,d.scale,two(num.indexOf(d)+1),tot));
+  if(!on.some(d=>d.id===cur))cur=on.length?on[0].id:'';
+  const sel=on.find(d=>d.id===cur);
+  sheet.innerHTML=sel?page(sel):'<p class="none">Cochez au moins une ligne pour créer une feuille.</p>';
+  sheet.setAttribute('aria-label',sel?'Feuille A3 : '+sel.name:'Aucune feuille');
+  thumbs.innerHTML=on.map(d=>`<button type="button" data-id="${d.id}" aria-pressed="${d.id===cur}" aria-label="Afficher : ${d.name}">${page(d)}</button>`).join('');
+  count.textContent=on.length?`Votre PDF : ${on.length} feuille${on.length>1?'s':''} A3`:'Votre PDF est vide';
+}
+list.innerHTML=DOC.map(d=>`<label><input type="checkbox" value="${d.id}" ${d.on?'checked':''}>${d.name}<span>${d.kind}</span></label>`).join('');
+list.addEventListener('change',e=>{const d=DOC.find(x=>x.id===e.target.value);d.on=e.target.checked;if(d.on)cur=d.id;draw()});
+thumbs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.id;draw();thumbs.querySelector(`[data-id=${cur}]`).focus({preventScroll:true})});
+draw();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),t=a&&document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView()}});
+</script>
+</body>
+</html>
