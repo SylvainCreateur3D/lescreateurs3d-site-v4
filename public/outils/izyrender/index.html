@@ -172,20 +172,21 @@ footer{padding-block:28px;font-size:.875rem}
 @media(max-width:720px){.versus .btn{width:100%}.when{gap:6px}.when span{padding:10px;font-size:.95rem}}
 </style>
 <style>
-.outils{position:sticky;top:0;z-index:21;background:#fff;border-bottom:1px solid #dbe2ea}
-.outils .rang{max-width:var(--wrap,1120px);margin:0 auto;padding-inline:24px;display:flex;align-items:stretch;gap:4px;font-size:.9375rem;line-height:1.2;white-space:nowrap}
-.outils a{display:flex;align-items:center;min-height:46px;padding:3px 14px 0;color:#334155;font-weight:600;text-decoration:none;border-bottom:3px solid transparent}
-.outils a:hover{color:#0f172a;border-color:#cbd5e1}
-.outils a[aria-current]{color:#0f172a;font-weight:800;border-color:var(--c)}
+.outils{position:sticky;top:0;z-index:19;background:#fff;border-bottom:1px solid #dbe2ea}
+.outils .rang{max-width:var(--wrap,1120px);margin:0 auto;padding-inline:24px;display:flex;align-items:center;justify-content:space-between;gap:0 24px;font-size:.9375rem;line-height:1.2;white-space:nowrap}
+.outils a{color:#334155;font-weight:600;text-decoration:none}
+.outils .retour{display:inline-flex;align-items:center;gap:9px;min-height:38px;margin-block:8px;padding:0 16px 0 12px;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;font-weight:700}
+.outils .retour:hover{background:#f1f5f9;border-color:#94a3b8}
+.outils .retour svg{width:18px;height:18px;flex:none}
+.outils .choix-outil{display:flex;align-self:stretch;gap:4px}
+.outils .choix-outil a{display:flex;align-items:center;min-height:46px;padding:3px 14px 0;border-bottom:3px solid transparent}
+.outils .choix-outil a:hover{color:#0f172a;border-color:#cbd5e1}
+.outils .choix-outil a[aria-current]{color:#0f172a;font-weight:800;border-color:var(--c)}
 .outils a:focus-visible{outline:3px solid #1d4ed8;outline-offset:-3px}
-.outils .retour{padding-left:0;margin-right:10px;color:#1d4ed8;font-weight:700}
-.outils .retour:hover{color:#1e40af;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
-.outils .court{display:none}
-@media(max-width:720px){.outils .rang{padding-inline:12px;gap:0;justify-content:space-between;font-size:.875rem}.outils a{padding-inline:6px}.outils .retour{margin-right:0}.outils .long{display:none}.outils .court{display:inline}}
-@media(max-width:350px){.outils .rang{padding-inline:6px;font-size:.8125rem}.outils a{padding-inline:4px}}
+@media(max-width:720px){.outils .rang{flex-direction:column;align-items:stretch}.outils .retour{align-self:flex-start;min-height:42px;margin-bottom:2px}.outils .choix-outil{justify-content:space-between;gap:0}.outils .choix-outil a{padding-inline:4px;min-height:44px}}
 @media print{.outils{display:none}}
-.top{top:47px}html{scroll-padding-top:132px}
-@media(max-width:720px){.top{position:static}html{scroll-padding-top:62px}}
+.top{z-index:21}.outils{top:68px}html{scroll-padding-top:122px}
+@media(max-width:720px){.top{position:static}.outils{top:0}html{scroll-padding-top:96px}}
 .autres{border-top:1px solid var(--line);padding-block:48px}
 .autres h2{font-size:1.5rem;margin:0 0 20px}
 .autres .choix{display:grid;gap:16px}
@@ -199,12 +200,13 @@ footer{padding-block:28px;font-size:.875rem}
 <body>
 <aside class="preview" aria-label="Ouverture des ventes"><div class="wrap"><strong>Prochainement.</strong> Les achats ne sont pas encore ouverts. Cette page présente la version à venir.</div></aside>
 
-<nav class="outils" aria-label="Les outils SketchUp"><div class="rang"><a class="retour" href="/outils"><span aria-hidden="true">‹ </span><span class="long">Tous les outils</span><span class="court">Outils</span></a><a href="/outils/izystudio">izystudio</a><a href="/outils/izylandscape">izylandscape</a><a href="/outils/izyrender" aria-current="page" style="--c:#3b82f6">izyrender</a></div></nav>
 <header class="top"><div class="wrap">
   <a href="#haut" aria-label="izyrender, haut de page"><img src="/outils/izyrender/images/izyrender.webp" alt="izyrender"></a>
   <nav aria-label="Dans cette page"><a href="#image">Image</a><a href="#dossier">Dossier PDF</a><a href="#film">Film</a><a href="#questions">Questions</a></nav>
   <a class="btn sm" href="#prix">Voir les prix</a>
 </div></header>
+<nav class="outils" aria-label="Les outils SketchUp"><div class="rang"><a class="retour" href="/outils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Tous les outils</a><div class="choix-outil"><a href="/outils/izystudio">izystudio</a><a href="/outils/izylandscape">izylandscape</a><a href="/outils/izyrender" aria-current="page" style="--c:#3b82f6">izyrender</a></div></div></nav>
+
 
 <main id="haut">
 <div class="hero"><div class="wrap">

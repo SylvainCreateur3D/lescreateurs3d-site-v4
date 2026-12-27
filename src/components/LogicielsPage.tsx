@@ -7,6 +7,7 @@ import {
   Box, 
   Sparkles, 
   CheckCircle2, 
+  ArrowLeft,
   ArrowRight, 
   ExternalLink, 
   MessageSquare, 
@@ -53,22 +54,22 @@ function ToolsBar({ onGoBack }: { onGoBack: () => void }) {
   }, []);
   return (
     <nav aria-label="Les outils en ligne" className="sticky top-20 z-40 border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-7xl justify-between gap-1 px-3 text-sm sm:justify-start sm:px-6 sm:text-[15px]">
+      <div className="mx-auto flex max-w-7xl flex-col px-6 text-sm sm:flex-row sm:items-center sm:justify-between sm:text-[15px]">
         <button
           type="button"
           onClick={onGoBack}
-          className="flex min-h-[46px] cursor-pointer items-center whitespace-nowrap px-1.5 font-bold text-blue-700 underline-offset-4 hover:underline sm:mr-3 sm:pl-0"
+          className="mt-2 mb-0.5 inline-flex min-h-[42px] cursor-pointer items-center gap-2 self-start whitespace-nowrap rounded-lg border border-slate-300 pl-3 pr-4 font-bold text-slate-900 hover:border-slate-400 hover:bg-slate-100 sm:my-2 sm:min-h-[38px]"
         >
-          <span aria-hidden="true">‹&nbsp;</span>
-          <span className="hidden sm:inline">Tous les outils</span>
-          <span className="sm:hidden">Outils</span>
+          <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden="true" />
+          Tous les outils
         </button>
+        <div className="flex justify-between self-stretch sm:gap-1">
         {TOOLS.map((t) => (
           <a
             key={t.id}
             href={`#${t.id}`}
             aria-current={active === t.id ? 'true' : undefined}
-            className={`flex min-h-[46px] items-center border-b-[3px] px-1.5 pt-[3px] sm:px-3.5 ${
+            className={`flex min-h-[44px] items-center border-b-[3px] px-1 pt-[3px] sm:px-3.5 ${
               active === t.id ? 'font-extrabold text-slate-900' : 'border-transparent font-semibold text-slate-600 hover:border-slate-300 hover:text-slate-900'
             }`}
             style={active === t.id ? { borderColor: t.color } : undefined}
@@ -76,6 +77,7 @@ function ToolsBar({ onGoBack }: { onGoBack: () => void }) {
             {t.label}
           </a>
         ))}
+        </div>
       </div>
     </nav>
   );
@@ -114,7 +116,7 @@ export default function LogicielsPage({ onGoBack, embedded = false }: LogicielsP
         </>)}
 
         {/* ==================== BLOC 1 — IZYPANO ==================== */}
-        <section id="logiciels-izypano" className="scroll-mt-40 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20 md:mb-28">
+        <section id="logiciels-izypano" className="scroll-mt-48 sm:scroll-mt-44 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20 md:mb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-8 sm:p-12 items-center">
             
             {/* Column 1: Details */}
@@ -281,7 +283,7 @@ export default function LogicielsPage({ onGoBack, embedded = false }: LogicielsP
 
 
         {/* ==================== BLOC 2 — IZY3D ==================== */}
-        <section id="logiciels-izy3d" className="scroll-mt-40 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20">
+        <section id="logiciels-izy3d" className="scroll-mt-48 sm:scroll-mt-44 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-8 sm:p-12 items-center">
             
             {/* Column 1: Interactive 3D camera viewer iframe (Left on desktop) */}
@@ -436,7 +438,7 @@ export default function LogicielsPage({ onGoBack, embedded = false }: LogicielsP
 
 
         {/* ==================== BLOC 3 — IZYPROJECT ==================== */}
-        <section id="logiciels-izyproject" className="scroll-mt-40 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20">
+        <section id="logiciels-izyproject" className="scroll-mt-48 sm:scroll-mt-44 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-8 sm:p-12 items-center">
             
             {/* Column 1: Details */}
